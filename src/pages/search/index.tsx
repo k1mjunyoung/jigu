@@ -1,13 +1,28 @@
 import SearchableLayout from "@/components/searchable-layout";
 import { ReactNode } from "react";
-import books from "@/mock/books.json";
 import BookItem from "@/components/book-item";
+import { GetServerSidePropsContext, InferGetServerSidePropsType } from "next";
+import fetchLaunches from "@/lib/fetch-launches";
+import LaunchItem from "@/components/launch-item";
 
-export default function Page() {
+export const getServerSideProps = async (
+  context: GetServerSidePropsContext,
+) => {
+  const q = context.query.q;
+  const launches = await fetchLaunches(q as string);
+
+  return {
+    props: { launches },
+  };
+};
+
+export default function Page({
+  launches,
+}: InferGetServerSidePropsType<typeof getServerSideProps>) {
   return (
     <div>
-      {books.map((book) => (
-        <BookItem key={book.id} {...book} />
+      {launches.results.map((launch) => (
+        <LaunchItem key={launch.id} {...launch} />
       ))}
     </div>
   );

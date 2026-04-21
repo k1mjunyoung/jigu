@@ -1,22 +1,45 @@
 import SearchableLayout from "@/components/searchable-layout";
 import style from "./index.module.css";
 import { ReactNode } from "react";
-import books from "@/mock/books.json";
-import BookItem from "@/components/book-item";
+import { InferGetServerSidePropsType } from "next";
+import LaunchItem from "@/components/launch-item";
+import fetchUpcomingLaunches from "@/lib/fetch-upcoming-launches";
+import fetchPreviousLaunches from "@/lib/fetch-previous-launches";
 
-export default function Home() {
+export const getServerSideProps = async () => {
+  // const upcomingLaunches = await fetchLaunches();
+  // const previousLaunches = await fetchPreviousLaunches();
+
+  // 동시에 병렬 처리
+  const [upcomingLaunches, previousLaunches] = await Promise.all([
+    fetchUpcomingLaunches(),
+    fetchPreviousLaunches(),
+  ]);
+
+  return {
+    props: {
+      upcomingLaunches: upcomingLaunches,
+      previousLaunches: previousLaunches,
+    },
+  };
+};
+
+export default function Home({
+  upcomingLaunches,
+  previousLaunches,
+}: InferGetServerSidePropsType<typeof getServerSideProps>) {
   return (
     <div className={style.container}>
       <section>
-        <h3>지금 추천하는 도서</h3>
-        {books.map((book) => (
-          <BookItem key={book.id} {...book} />
+        <h3>Upcoming Launches</h3>
+        {upcomingLaunches.results.map((launch) => (
+          <LaunchItem key={launch.id} {...launch} />
         ))}
       </section>
       <section>
-        <h3>등록된 모든 도서</h3>
-        {books.map((book) => (
-          <BookItem key={book.id} {...book} />
+        <h3>Previous Launches</h3>
+        {previousLaunches.results.map((launch) => (
+          <LaunchItem key={launch.id} {...launch} />
         ))}
       </section>
     </div>
