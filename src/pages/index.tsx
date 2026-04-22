@@ -10,8 +10,6 @@ export const getStaticProps = async () => {
   // const upcomingLaunches = await fetchLaunches();
   // const previousLaunches = await fetchPreviousLaunches();
 
-  console.log("aaaa");
-
   // 동시에 병렬 처리
   const [upcomingLaunches, previousLaunches] = await Promise.all([
     fetchUpcomingLaunches(),
@@ -23,6 +21,7 @@ export const getStaticProps = async () => {
       upcomingLaunches: upcomingLaunches,
       previousLaunches: previousLaunches,
     },
+    revalidate: 5,
   };
 };
 
