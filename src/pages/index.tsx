@@ -1,17 +1,13 @@
 import SearchableLayout from "@/components/searchable-layout";
 import style from "./index.module.css";
 import { ReactNode } from "react";
-import { InferGetServerSidePropsType, InferGetStaticPropsType } from "next";
+import { InferGetStaticPropsType } from "next";
 import LaunchItem from "@/components/launch-item";
 import fetchUpcomingLaunches from "@/lib/fetch-upcoming-launches";
 import fetchPreviousLaunches from "@/lib/fetch-previous-launches";
+import Head from "next/head";
 
 export const getStaticProps = async () => {
-  // const upcomingLaunches = await fetchLaunches();
-  // const previousLaunches = await fetchPreviousLaunches();
-
-  console.log("/index");
-
   // 동시에 병렬 처리
   const [upcomingLaunches, previousLaunches] = await Promise.all([
     fetchUpcomingLaunches(),
@@ -20,8 +16,8 @@ export const getStaticProps = async () => {
 
   return {
     props: {
-      upcomingLaunches: upcomingLaunches,
-      previousLaunches: previousLaunches,
+      upcomingLaunches,
+      previousLaunches,
     },
   };
 };
@@ -31,20 +27,31 @@ export default function Home({
   previousLaunches,
 }: InferGetStaticPropsType<typeof getStaticProps>) {
   return (
-    <div className={style.container}>
-      <section>
-        <h3>Upcoming Launches</h3>
-        {upcomingLaunches?.results.map((launch) => (
-          <LaunchItem key={launch.id} {...launch} />
-        ))}
-      </section>
-      <section>
-        <h3>Previous Launches</h3>
-        {previousLaunches?.results.map((launch) => (
-          <LaunchItem key={launch.id} {...launch} />
-        ))}
-      </section>
-    </div>
+    <>
+      <Head>
+        <title>런치드 LAUNCHED</title>
+        <meta property="og:image" content="/thumbnail.png" />
+        <meta property="og:title" content="런치드 LAUNCHED" />
+        <meta
+          property="og:description"
+          content="스페이스X, 로켓랩 등 전세계 우주 로켓 발사 스케줄을 확인하세요"
+        />
+      </Head>
+      <div className={style.container}>
+        <section>
+          <h3>Upcoming Launches</h3>
+          {upcomingLaunches?.results.map((launch) => (
+            <LaunchItem key={launch.id} {...launch} />
+          ))}
+        </section>
+        <section>
+          <h3>Previous Launches</h3>
+          {previousLaunches?.results.map((launch) => (
+            <LaunchItem key={launch.id} {...launch} />
+          ))}
+        </section>
+      </div>
+    </>
   );
 }
 
