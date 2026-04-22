@@ -21,7 +21,7 @@ export default function Page({
 }: InferGetServerSidePropsType<typeof getServerSideProps>) {
   return (
     <div>
-      {launches.results.map((launch) => (
+      {launches?.results.map((launch) => (
         <LaunchItem key={launch.id} {...launch} />
       ))}
     </div>

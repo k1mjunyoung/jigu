@@ -1,14 +1,16 @@
 import SearchableLayout from "@/components/searchable-layout";
 import style from "./index.module.css";
 import { ReactNode } from "react";
-import { InferGetServerSidePropsType } from "next";
+import { InferGetServerSidePropsType, InferGetStaticPropsType } from "next";
 import LaunchItem from "@/components/launch-item";
 import fetchUpcomingLaunches from "@/lib/fetch-upcoming-launches";
 import fetchPreviousLaunches from "@/lib/fetch-previous-launches";
 
-export const getServerSideProps = async () => {
+export const getStaticProps = async () => {
   // const upcomingLaunches = await fetchLaunches();
   // const previousLaunches = await fetchPreviousLaunches();
+
+  console.log("aaaa");
 
   // 동시에 병렬 처리
   const [upcomingLaunches, previousLaunches] = await Promise.all([
@@ -27,18 +29,18 @@ export const getServerSideProps = async () => {
 export default function Home({
   upcomingLaunches,
   previousLaunches,
-}: InferGetServerSidePropsType<typeof getServerSideProps>) {
+}: InferGetStaticPropsType<typeof getStaticProps>) {
   return (
     <div className={style.container}>
       <section>
         <h3>Upcoming Launches</h3>
-        {upcomingLaunches.results.map((launch) => (
+        {upcomingLaunches?.results.map((launch) => (
           <LaunchItem key={launch.id} {...launch} />
         ))}
       </section>
       <section>
         <h3>Previous Launches</h3>
-        {previousLaunches.results.map((launch) => (
+        {previousLaunches?.results.map((launch) => (
           <LaunchItem key={launch.id} {...launch} />
         ))}
       </section>

@@ -2,7 +2,7 @@ import { LaunchListResponse } from "@/types/launch";
 
 export default async function fetchLaunches(
   q?: string,
-): Promise<LaunchListResponse> {
+): Promise<LaunchListResponse | null> {
   let url = `https://lldev.thespacedevs.com/2.3.0/launches?limit=10&ordering=-net`;
 
   if (q) {
