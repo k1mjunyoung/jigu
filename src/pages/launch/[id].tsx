@@ -1,11 +1,17 @@
 import style from "./[id].module.css";
-import { GetServerSidePropsContext, InferGetServerSidePropsType } from "next";
+import { GetStaticPropsContext, InferGetStaticPropsType } from "next";
 import fetchLaunch from "@/lib/fetch-launch";
 import Head from "next/head";
+import { calcRevalidate } from "@/lib/calc-revalidate";
 
-export const getServerSideProps = async (
-  context: GetServerSidePropsContext,
-) => {
+export const getStaticPaths = async () => {
+  return {
+    paths: [], // 빌드 시 미리 만들 페이지 없음
+    fallback: "blocking", // 첫 방문 시 서버에서 생성 -> 이후 캐시
+  };
+};
+
+export const getStaticProps = async (context: GetStaticPropsContext) => {
   const id = context.params!.id as string;
   const launch = await fetchLaunch(id);
 
@@ -13,12 +19,15 @@ export const getServerSideProps = async (
     return { notFound: true };
   }
 
-  return { props: { launch } };
+  return {
+    props: { launch },
+    revalidate: calcRevalidate(),
+  };
 };
 
 export default function Page({
   launch,
-}: InferGetServerSidePropsType<typeof getServerSideProps>) {
+}: InferGetStaticPropsType<typeof getStaticProps>) {
   if (!launch) {
     return "문제가 발생했습니다. 다시 시도해주세요.";
   }

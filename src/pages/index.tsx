@@ -6,6 +6,7 @@ import LaunchItem from "@/components/launch-item";
 import fetchUpcomingLaunches from "@/lib/fetch-upcoming-launches";
 import fetchPreviousLaunches from "@/lib/fetch-previous-launches";
 import Head from "next/head";
+import { calcRevalidate } from "@/lib/calc-revalidate";
 
 export const getStaticProps = async () => {
   // 동시에 병렬 처리
@@ -14,11 +15,14 @@ export const getStaticProps = async () => {
     fetchPreviousLaunches(),
   ]);
 
+  console.log("revalidate", calcRevalidate());
+
   return {
     props: {
       upcomingLaunches,
       previousLaunches,
     },
+    revalidate: calcRevalidate(),
   };
 };
 

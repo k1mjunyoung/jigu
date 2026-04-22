@@ -1,26 +1,31 @@
 import SearchableLayout from "@/components/searchable-layout";
 import { ReactNode } from "react";
-import BookItem from "@/components/book-item";
-import { GetServerSidePropsContext, InferGetServerSidePropsType } from "next";
+import { InferGetStaticPropsType } from "next";
 import fetchLaunches from "@/lib/fetch-launches";
 import LaunchItem from "@/components/launch-item";
 import Head from "next/head";
+import { useRouter } from "next/router";
+import { calcRevalidate } from "@/lib/calc-revalidate";
 
-export const getServerSideProps = async (
-  context: GetServerSidePropsContext,
-) => {
-  const q = context.query.q;
-  const launches = await fetchLaunches(q as string);
+export const getStaticProps = async () => {
+  const launches = await fetchLaunches();
 
   return {
-    props: { launches, q },
+    props: { launches },
+    revalidate: calcRevalidate(),
   };
 };
 
 export default function Page({
   launches,
-  q,
-}: InferGetServerSidePropsType<typeof getServerSideProps>) {
+}: InferGetStaticPropsType<typeof getStaticProps>) {
+  const router = useRouter();
+  const q = (router.query.q as string) ?? "";
+
+  const filtered = launches?.results.filter((launch) =>
+    launch.name.toLowerCase().includes(q.toLowerCase()),
+  );
+
   return (
     <div>
       <Head>
@@ -32,7 +37,7 @@ export default function Page({
           content="스페이스X, 로켓랩 등 전세계 우주 로켓 발사 스케줄을 확인하세요"
         />
       </Head>
-      {launches?.results.map((launch) => (
+      {filtered?.map((launch) => (
         <LaunchItem key={launch.id} {...launch} />
       ))}
     </div>

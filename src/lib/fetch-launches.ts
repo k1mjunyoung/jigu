@@ -3,13 +3,14 @@ import { LaunchListResponse } from "@/types/launch";
 export default async function fetchLaunches(
   q?: string,
 ): Promise<LaunchListResponse | null> {
-  let url = `https://lldev.thespacedevs.com/2.3.0/launches?limit=10&ordering=-net`;
+  let url = `https://lldev.thespacedevs.com/2.3.0/launches?ordering=-net`;
 
   if (q) {
     url += `&search=${q}`;
   }
 
   try {
+    console.log("fetchLaunches");
     const response = await fetch(url);
 
     if (!response.ok) {
