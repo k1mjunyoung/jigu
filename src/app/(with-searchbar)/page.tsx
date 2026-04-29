@@ -1,0 +1,52 @@
+import style from "./page.module.css";
+import { LaunchListResponse } from "@/types/launch";
+import LaunchItem from "@/components/launch-item";
+
+const now = new Date().toISOString();
+
+async function UpcomingLaunches({ time }: { time: string }) {
+  const url = `https://lldev.thespacedevs.com/2.3.0/launches/upcoming?limit=5&ordering=net&net__gte=${time}`;
+  const response = await fetch(url);
+  if (!response.ok) return <div>오류발생</div>;
+
+  const launches = (await response.json()) as LaunchListResponse;
+
+  return (
+    <div>
+      {launches.results.map((launch) => (
+        <LaunchItem key={launch.id} {...launch} />
+      ))}
+    </div>
+  );
+}
+
+async function PreviousLaunches({ time }: { time: string }) {
+  const url = `https://lldev.thespacedevs.com/2.3.0/launches/previous?limit=5&ordering=-net&net__lte=${time}`;
+  const response = await fetch(url);
+  if (!response.ok) return <div>오류발생</div>;
+
+  const launches = (await response.json()) as LaunchListResponse;
+
+  return (
+    <div>
+      {launches.results.map((launch) => (
+        <LaunchItem key={launch.id} {...launch} />
+      ))}
+    </div>
+  );
+}
+
+export default async function Home() {
+  return (
+    <div className={style.container}>
+      <section>
+        <h3>Upcoming Launches</h3>
+        <UpcomingLaunches time={now} />
+      </section>
+      <section>
+        <h3>Previous Launches</h3>
+        <PreviousLaunches time={now} />
+      </section>
+    </div>
+  );
+}
