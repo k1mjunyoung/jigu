@@ -1,37 +1,19 @@
-import style from "./[id].module.css";
-import { GetStaticPropsContext, InferGetStaticPropsType } from "next";
-import fetchLaunch from "@/lib/fetch-launch";
+import style from "./page.module.css";
 import Head from "next/head";
-import { calcRevalidate } from "@/lib/calc-revalidate";
+import { Launch } from "@/types/launch";
 
-export const getStaticPaths = async () => {
-  return {
-    paths: [], // 빌드 시 미리 만들 페이지 없음
-    fallback: "blocking", // 첫 방문 시 서버에서 생성 -> 이후 캐시
-  };
-};
+export default async function Page({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
+  const { id } = await params;
+  const response = await fetch(
+    `${process.env.NEXT_PUBLIC_LL2_DEV_API_URL}/launches/${id}/?format=json&mode=detailed`,
+  );
+  if (!response.ok) return <div>오류발생</div>;
 
-export const getStaticProps = async (context: GetStaticPropsContext) => {
-  const id = context.params!.id as string;
-  const launch = await fetchLaunch(id);
-
-  if (!launch) {
-    return { notFound: true };
-  }
-
-  return {
-    props: { launch },
-    revalidate: calcRevalidate(),
-  };
-};
-
-export default function Page({
-  launch,
-}: InferGetStaticPropsType<typeof getStaticProps>) {
-  if (!launch) {
-    return "문제가 발생했습니다. 다시 시도해주세요.";
-  }
-
+  const launch = (await response.json()) as Launch;
   const {
     name,
     status,

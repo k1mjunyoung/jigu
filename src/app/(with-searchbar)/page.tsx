@@ -5,7 +5,7 @@ import LaunchItem from "@/components/launch-item";
 const now = new Date().toISOString();
 
 async function UpcomingLaunches({ time }: { time: string }) {
-  const url = `https://lldev.thespacedevs.com/2.3.0/launches/upcoming?limit=5&ordering=net&net__gte=${time}`;
+  const url = `${process.env.NEXT_PUBLIC_LL2_DEV_API_URL}/launches/upcoming?limit=5&ordering=net&net__gte=${time}`;
   const response = await fetch(url);
   if (!response.ok) return <div>오류발생</div>;
 
@@ -21,7 +21,7 @@ async function UpcomingLaunches({ time }: { time: string }) {
 }
 
 async function PreviousLaunches({ time }: { time: string }) {
-  const url = `https://lldev.thespacedevs.com/2.3.0/launches/previous?limit=5&ordering=-net&net__lte=${time}`;
+  const url = `${process.env.NEXT_PUBLIC_LL2_DEV_API_URL}/launches/previous?limit=5&ordering=-net&net__lte=${time}`;
   const response = await fetch(url);
   if (!response.ok) return <div>오류발생</div>;
 
