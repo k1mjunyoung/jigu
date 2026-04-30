@@ -16,7 +16,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={cn("dark", "font-mono", jetbrainsMono.variable)}>
       <body>
-        <div className="max-w-[600px] min-h-screen mx-auto bg-background">
+        <div className="max-w-[768px] px-4 min-h-screen mx-auto bg-background">
           <header>
             <h1 className="text-3xl h-24 font-extrabold leading-24">
               <Link href={"/"}>LaunchX</Link>

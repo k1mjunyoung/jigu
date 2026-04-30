@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Button } from "./ui/button";
 import { Input } from "./ui/input";
+import { MagnifyingGlassIcon } from "@phosphor-icons/react";
 
 export default function Searchbar() {
   const router = useRouter();
@@ -39,7 +40,7 @@ export default function Searchbar() {
         onClick={onSubmit}
         className="cursor-pointer w-20"
       >
-        검색
+        <MagnifyingGlassIcon />
       </Button>
     </div>
   );
