@@ -16,12 +16,14 @@ export default function RootLayout({
   return (
     <html lang="en" className={cn("dark", "font-mono", jetbrainsMono.variable)}>
       <body>
-        <div className="max-w-[600px] min-h-screen mx-auto bg-background px-[15px] shadow-[rgba(100,100,111,0.2)_0px_7px_29px_0px]">
-          <header className="text-2xl h-16 font-bold leading-16">
-            <Link href={"/"}>LaunchX</Link>
+        <div className="max-w-[600px] min-h-screen mx-auto bg-background">
+          <header>
+            <h1 className="text-3xl h-24 font-extrabold leading-24">
+              <Link href={"/"}>LaunchX</Link>
+            </h1>
           </header>
-          <main className="pt-3">{children}</main>
-          <footer className="py-24 text-gray-500">©2026 JIGU.dev</footer>
+          <main>{children}</main>
+          <footer className="py-24">©2026 JIGU.dev</footer>
         </div>
       </body>
     </html>

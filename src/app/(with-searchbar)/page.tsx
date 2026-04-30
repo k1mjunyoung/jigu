@@ -37,13 +37,13 @@ async function PreviousLaunches({ time }: { time: string }) {
 
 export default async function Home() {
   return (
-    <div className="flex flex-col gap-8 mt-8">
+    <div className="flex flex-col gap-32 mt-8">
       <section>
-        <h3 className="mb-0">Upcoming Launches</h3>
+        <h1 className="text-3xl font-bold mb-0">UPCOMING LAUNCHES</h1>
         <UpcomingLaunches time={now} />
       </section>
       <section>
-        <h3 className="mb-0">Previous Launches</h3>
+        <h1 className="text-3xl font-bold mb-0">PREVIOUS LAUNCHES</h1>
         <PreviousLaunches time={now} />
       </section>
     </div>
