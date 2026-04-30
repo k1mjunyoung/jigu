@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import style from "./serachbar.module.css";
+import { Button } from "./ui/button";
+import { Input } from "./ui/input";
 
 export default function Searchbar() {
   const router = useRouter();
@@ -31,9 +32,15 @@ export default function Searchbar() {
   };
 
   return (
-    <div className={style.container}>
-      <input value={search} onChange={onChangeSearch} onKeyDown={onKeyDown} />
-      <button onClick={onSubmit}>검색</button>
+    <div className="flex w-full items-center space-x-2">
+      <Input value={search} onChange={onChangeSearch} onKeyDown={onKeyDown} />
+      <Button
+        variant="outline"
+        onClick={onSubmit}
+        className="cursor-pointer w-20"
+      >
+        검색
+      </Button>
     </div>
   );
 }

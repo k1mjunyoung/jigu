@@ -1,5 +1,4 @@
 import { Launch } from "@/types/launch";
-import style from "./launch-item.module.css";
 import Link from "next/link";
 
 export default function LaunchItem({
@@ -22,22 +21,21 @@ export default function LaunchItem({
   });
 
   return (
-    <Link href={`/launch/${id}`} className={style.container}>
+    <Link href={`/launch/${id}`} className="flex gap-4 py-4 border-b border-[#eee]">
       {image ? (
-        <img src={image.thumbnail_url} alt={name} />
+        <img src={image.thumbnail_url} alt={name} className="w-20 h-20 object-cover rounded-lg shrink-0" />
       ) : (
-        <div className={style.noImage}>No Image</div>
+        <div className="w-20 h-20 rounded-lg shrink-0 text-[40px] flex items-center justify-center">🚀</div>
       )}
 
       <div>
-        <div className={style.name}>{name}</div>
-        <div className={style.provider}>
+        <div className="font-bold text-base">{name}</div>
+        <div className="text-[13px] text-muted-foreground">
           {launch_service_provider.name}
-          {/* <span className={style.status}>{rocket.configuration.name}</span> */}
         </div>
 
-        <div className={style.info}>{formattedDate}</div>
-        <div className={style.status}>{status.name}</div>
+        <div className="text-[13px]">{formattedDate}</div>
+        <div className="text-[#888] text-[13px]">{status.name}</div>
       </div>
     </Link>
   );

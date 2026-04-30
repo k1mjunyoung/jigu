@@ -1,5 +1,3 @@
-import style from "./page.module.css";
-
 const mockData = {
   id: 1,
   title: "한 입 크기로 잘라 먹는 리액트",
@@ -22,19 +20,19 @@ export default async function Page({
   const { title, subTitle, description, author, publisher, coverImgUrl } = mockData;
 
   return (
-    <div className={style.container}>
+    <div className="flex flex-col gap-[10px]">
       <div
-        className={style.cover_img_container}
+        className="relative flex justify-center p-5 bg-center bg-no-repeat bg-cover before:absolute before:inset-0 before:bg-black/70 before:content-['']"
         style={{ backgroundImage: `url('${coverImgUrl}')` }}
       >
-        <img src={coverImgUrl} />
+        <img src={coverImgUrl} className="z-10 max-h-[350px] h-full" />
       </div>
-      <div className={style.title}>{title}</div>
-      <div className={style.subTitle}>{subTitle}</div>
-      <div className={style.author}>
+      <div className="text-lg font-bold">{title}</div>
+      <div className="text-muted-foreground">{subTitle}</div>
+      <div className="text-muted-foreground">
         {author} | {publisher}
       </div>
-      <div className={style.description}>{description}</div>
+      <div className="bg-muted p-[15px] leading-[1.3] whitespace-pre-line rounded-[5px]">{description}</div>
     </div>
   );
 }

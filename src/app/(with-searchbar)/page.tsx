@@ -1,4 +1,3 @@
-import style from "./page.module.css";
 import { LaunchListResponse } from "@/types/launch";
 import LaunchItem from "@/components/launch-item";
 
@@ -38,13 +37,13 @@ async function PreviousLaunches({ time }: { time: string }) {
 
 export default async function Home() {
   return (
-    <div className={style.container}>
+    <div className="flex flex-col gap-8 mt-8">
       <section>
-        <h3>Upcoming Launches</h3>
+        <h3 className="mb-0">Upcoming Launches</h3>
         <UpcomingLaunches time={now} />
       </section>
       <section>
-        <h3>Previous Launches</h3>
+        <h3 className="mb-0">Previous Launches</h3>
         <PreviousLaunches time={now} />
       </section>
     </div>
