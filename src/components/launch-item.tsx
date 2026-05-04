@@ -39,6 +39,18 @@ export default function LaunchItem({
 
   const showImage = image && !imageError;
 
+  // launch-item.tsx 상단에 추가
+  const statusVariantMap: Record<
+    string,
+    "default" | "secondary" | "destructive" | "success" | "warning" | "blue"
+  > = {
+    "To Be Determined": "secondary",
+    "To Be Confirmed": "secondary",
+    "Go for Launch": "default",
+    "Launch Successful": "success",
+    "Launch Failure": "destructive",
+  };
+
   return (
     <Card className="mx-auto w-full mt-8 pt-0">
       <div className="aspect-video w-full overflow-hidden bg-muted flex items-center justify-center">
@@ -57,7 +69,9 @@ export default function LaunchItem({
       </div>
       <CardHeader>
         <CardAction>
-          <Badge variant="secondary">{status.name}</Badge>
+          <Badge variant={statusVariantMap[status.name] ?? "default"}>
+            {status.name}
+          </Badge>
         </CardAction>
         <CardTitle>{name.split("|")[0]}</CardTitle>
         {name.split("|")[1]}
