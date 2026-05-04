@@ -12,12 +12,24 @@ export default async function Home() {
 
   const previousLaunches = launches
     .filter((launch) => launch.net < now)
-    .slice(0, 5);
+    .slice(0, 10);
 
   return (
     <div className="flex flex-col gap-32 mt-8">
       <section>
-        <h1 className="text-4xl font-black mb-0">UPCOMING LAUNCHES</h1>
+        <h1 className="text-4xl font-black mb-0 flex items-center">
+          <span className="relative flex h-4 w-4 mr-1">
+            <span
+              className="animate-ping absolute inline-flex h-full
+  w-full rounded-full bg-green-500 opacity-75"
+            />
+            <span
+              className="relative inline-flex h-4 w-4 rounded-full
+   bg-green-500"
+            />
+          </span>
+          UPCOMING LAUNCHES
+        </h1>
         <div>
           {upcomingLaunches.map((launch) => (
             <LaunchItem key={launch.id} {...launch} />

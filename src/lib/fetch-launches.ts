@@ -1,7 +1,7 @@
 import { Launch, LaunchListResponse } from "@/types/launch";
 import { unstable_cache } from "next/cache";
 
-const BASE_URL = process.env.NEXT_PUBLIC_LL2_DEV_API_URL;
+const BASE_URL = process.env.NEXT_PUBLIC_LL2_API_URL;
 
 export const getAllLaunches = unstable_cache(
   async () => {

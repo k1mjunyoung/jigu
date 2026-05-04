@@ -11,9 +11,8 @@ import {
   CardHeader,
   CardTitle,
 } from "./ui/card";
-import { Badge } from "./ui/badge";
 import { Button } from "./ui/button";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { StatusBadge } from "./status-badge";
 import { LiveBadge } from "./live-bade";
 
@@ -28,23 +27,54 @@ export default function LaunchItem({
   image,
   vid_urls,
   webcast_live,
+  pad,
 }: Launch) {
   const [imageError, setImageError] = useState(false);
+  const [countdown, setCountdown] = useState<number | null>(null);
 
   const youtubeUrl = vid_urls?.find((v) => v.source === "youtube.com");
   const isLive = webcast_live || youtubeUrl?.live === true;
 
-  const formattedDate = new Date(net).toLocaleString("ko-KR", {
-    timeZone: "Asia/Seoul",
+  const formattedDate = new Date(net).toLocaleString(navigator.language, {
+    timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone,
     year: "numeric",
     month: "long",
     day: "numeric",
     hour: "2-digit",
     minute: "2-digit",
     hour12: false,
+    timeZoneName: "short",
   });
 
   const showImage = image && !imageError;
+
+  useEffect(() => {
+    const target = new Date(net).getTime();
+
+    const update = () => {
+      const diff = target - Date.now();
+
+      setCountdown(diff > 0 ? diff : null);
+    };
+
+    update();
+    const id = setInterval(update, 1000);
+    return () => clearInterval(id);
+  }, [net]);
+
+  const formatCountdown = (ms: number) => {
+    const s = Math.floor(ms / 1000);
+    const d = Math.floor(s / 86400);
+    const h = Math.floor((s % 86400) / 3600);
+    const m = Math.floor((s % 3600) / 60);
+    const sec = s % 60;
+
+    const hms = `${String(h).padStart(
+      2,
+      "0",
+    )}:${String(m).padStart(2, "0")}:${String(sec).padStart(2, "0")}`;
+    return d > 0 ? `D-${d}  ${hms}` : hms;
+  };
 
   return (
     <Card className="mx-auto w-full mt-8 pt-0">
@@ -63,18 +93,28 @@ export default function LaunchItem({
         )}
       </div>
       <CardHeader>
-        <CardAction className="flex gap-1">
+        <CardAction>
           {isLive && <LiveBadge />}
           {/* {!isLive && youtubeUrl && <Badge variant="default">LIVE</Badge>} */}
           <StatusBadge status={status} />
         </CardAction>
-        <CardTitle>{name.split("|")[0]}</CardTitle>
-        {name.split("|")[1]}
-        <CardDescription>{launch_service_provider.name}</CardDescription>
+        <CardTitle>{rocket.configuration.name}</CardTitle>
+        <CardDescription className="text-current">
+          {launch_service_provider.name}
+        </CardDescription>
       </CardHeader>
+      <CardContent className="text-muted-foreground">
+        <div>{mission?.name}</div>
+        <div>{pad.name}</div>
+      </CardContent>
       <CardFooter className="flex flex-col gap-2">
-        <p>{formattedDate}</p>
-        <Button variant="outline" asChild className="w-full">
+        <div className="flex flex-col items-center">
+          <p className="text-muted-foreground">{formattedDate}</p>
+          {countdown !== null && (
+            <p className="text-sm tabular-nums">{formatCountdown(countdown)}</p>
+          )}
+        </div>
+        <Button asChild variant="outline" className="w-full">
           <Link href={`/launch/${id}`}>View Event</Link>
         </Button>
       </CardFooter>

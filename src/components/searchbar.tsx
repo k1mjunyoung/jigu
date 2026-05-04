@@ -34,7 +34,12 @@ export default function Searchbar() {
 
   return (
     <div className="flex w-full items-center space-x-2">
-      <Input value={search} onChange={onChangeSearch} onKeyDown={onKeyDown} />
+      <Input
+        value={search}
+        onChange={onChangeSearch}
+        onKeyDown={onKeyDown}
+        placeholder="SpaceX, Falcon 9, Starlink Group 17-29..."
+      />
       <Button
         variant="outline"
         onClick={onSubmit}
