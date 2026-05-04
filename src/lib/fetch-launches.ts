@@ -1,26 +1,20 @@
-import { LaunchListResponse } from "@/types/launch";
+import { Launch, LaunchListResponse } from "@/types/launch";
+import { unstable_cache } from "next/cache";
 
-export default async function fetchLaunches(
-  q?: string,
-): Promise<LaunchListResponse | null> {
-  let url = `https://lldev.thespacedevs.com/2.3.0/launches?ordering=-net`;
+const BASE_URL = process.env.NEXT_PUBLIC_LL2_DEV_API_URL;
 
-  if (q) {
-    url += `&search=${q}`;
-  }
+export const getAllLaunches = unstable_cache(
+  async () => {
+    const res = await fetch(`${BASE_URL}/launches?limit=100&ordering=-net`);
+    const data: LaunchListResponse = await res.json();
+    return data.results;
+  },
+  ["all-launches"],
+  { revalidate: 60 * 5 },
+);
 
-  try {
-    console.log("fetchLaunches");
-    const response = await fetch(url);
+export async function getLaunchById(id: string): Promise<Launch | undefined> {
+  const launches = await getAllLaunches();
 
-    if (!response.ok) {
-      throw new Error();
-    }
-
-    const data = (await response.json()) as LaunchListResponse;
-    return data;
-  } catch (error) {
-    console.log(error);
-    return null;
-  }
+  return launches.find((launch) => launch.id === id);
 }
