@@ -18,7 +18,7 @@ export default function RootLayout({
       <body>
         <div className="max-w-[768px] px-4 min-h-screen mx-auto bg-background">
           <header>
-            <h1 className="text-3xl h-24 font-extrabold leading-24">
+            <h1 className="text-3xl h-24 font-black leading-24">
               <Link href={"/"}>LaunchX</Link>
             </h1>
           </header>

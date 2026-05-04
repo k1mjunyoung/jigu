@@ -55,9 +55,7 @@ export default async function Page({
     <div className="flex flex-col gap-4">
       {/* Hero */}
       <div
-        className="relative flex justify-center p-5 min-h-[200px]
-  bg-[#111] bg-center bg-no-repeat bg-cover before:absolute
-  before:inset-0 before:bg-black/60 before:content-['']"
+        className="aspect-video w-full overflow-hidden bg-muted flex items-center justify-center"
         style={{
           backgroundImage: image ? `url('${image.image_url}')` : "none",
         }}
@@ -66,8 +64,7 @@ export default async function Page({
           <img
             src={image.image_url}
             alt={name}
-            className="z-10
-  max-h-[350px] object-contain"
+            className="w-full h-full object-cover brightness-60 dark:brightness-90"
           />
         ) : (
           <span className="text-muted-foreground text-sm font-medium">
