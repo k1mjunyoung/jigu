@@ -5,7 +5,13 @@ const BASE_URL = process.env.NEXT_PUBLIC_LL2_DEV_API_URL;
 
 export const getAllLaunches = unstable_cache(
   async () => {
-    const res = await fetch(`${BASE_URL}/launches?limit=100&ordering=-net`);
+    const threeMonthsLater = new Date();
+    threeMonthsLater.setMonth(threeMonthsLater.getMonth() + 3);
+    threeMonthsLater.setHours(0, 0, 0, 0);
+
+    const res = await fetch(
+      `${BASE_URL}/launches?limit=100&ordering=-net&net__lte=${threeMonthsLater.toISOString()}`,
+    );
     const data: LaunchListResponse = await res.json();
     return data.results;
   },

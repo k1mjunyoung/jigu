@@ -1,5 +1,5 @@
-import { LaunchListResponse } from "@/types/launch";
 import LaunchItem from "@/components/launch-item";
+import { getAllLaunches } from "@/lib/fetch-launches";
 
 export default async function Page({
   searchParams,
@@ -8,17 +8,25 @@ export default async function Page({
 }) {
   const { q } = await searchParams;
 
-  const response = await fetch(
-    `${process.env.NEXT_PUBLIC_LL2_DEV_API_URL}/launches/?search=${q}`,
-  );
+  if (!q) return <div>검색어가 없습니다.</div>;
 
-  if (!response.ok) return <div>오류발생</div>;
+  const launches = await getAllLaunches();
 
-  const launches = (await response.json()) as LaunchListResponse;
+  const results = launches.filter((launch) => {
+    const query = q.toLowerCase();
+    return (
+      launch.name.toLowerCase().includes(query) ||
+      launch.rocket.configuration.name.toLowerCase().includes(query) ||
+      launch.launch_service_provider.name.toLowerCase().includes(query) ||
+      launch.mission?.name?.toLowerCase().includes(query)
+    );
+  });
+
+  if (results.length === 0) return <div>No result</div>;
 
   return (
     <div>
-      {launches.results.map((launch) => (
+      {results.map((launch) => (
         <LaunchItem key={launch.id} {...launch} />
       ))}
     </div>
