@@ -15,6 +15,7 @@ import { Badge } from "./ui/badge";
 import { Button } from "./ui/button";
 import { useState } from "react";
 import { StatusBadge } from "./status-badge";
+import { LiveBadge } from "./live-bade";
 
 export default function LaunchItem({
   id,
@@ -25,8 +26,13 @@ export default function LaunchItem({
   mission,
   launch_service_provider,
   image,
+  vid_urls,
+  webcast_live,
 }: Launch) {
   const [imageError, setImageError] = useState(false);
+
+  const youtubeUrl = vid_urls?.find((v) => v.source === "youtube.com");
+  const isLive = webcast_live || youtubeUrl?.live === true;
 
   const formattedDate = new Date(net).toLocaleString("ko-KR", {
     timeZone: "Asia/Seoul",
@@ -57,7 +63,9 @@ export default function LaunchItem({
         )}
       </div>
       <CardHeader>
-        <CardAction>
+        <CardAction className="flex gap-1">
+          {isLive && <LiveBadge />}
+          {/* {!isLive && youtubeUrl && <Badge variant="default">LIVE</Badge>} */}
           <StatusBadge status={status} />
         </CardAction>
         <CardTitle>{name.split("|")[0]}</CardTitle>

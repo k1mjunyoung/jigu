@@ -1,3 +1,4 @@
+import { LiveBadge } from "@/components/live-bade";
 import { StatusBadge } from "@/components/status-badge";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -32,7 +33,13 @@ export default async function Page({
     mission,
     pad,
     image,
+    vid_urls,
+    webcast_live,
   } = launch;
+
+  const youtubeVid = vid_urls?.find((v) => v.source === "youtube.com");
+  const youtubeId = youtubeVid?.url.match(/[?&]v=([^&]+)/)?.[1] ?? null;
+  const isLive = webcast_live || youtubeVid?.live === true;
 
   const formattedDate = new Date(net).toLocaleString("ko-KR", {
     timeZone: "Asia/Seoul",
@@ -63,19 +70,19 @@ export default async function Page({
   max-h-[350px] object-contain"
           />
         ) : (
-          <div
-            className="text-[60px] flex items-center
-  justify-center"
-          >
-            🚀
-          </div>
+          <span className="text-muted-foreground text-sm font-medium">
+            NO IMAGE
+          </span>
         )}
       </div>
 
       {/* 타이틀 */}
       <div className="flex flex-col gap-2">
-        <StatusBadge status={status} />
         <h1 className="text-xl font-bold">{name}</h1>
+        <div className="flex gap-1">
+          {isLive && <LiveBadge />}
+          <StatusBadge status={status} />
+        </div>
       </div>
 
       {/* 발사 정보 */}
@@ -123,6 +130,18 @@ export default async function Page({
       </Card>
 
       {/* 미션 */}
+      {youtubeId && (
+        <div className="aspect-video w-full overflow-hidden rounded-lg">
+          <iframe
+            src={`https://www.youtube.com/embed/${youtubeId}${isLive ? "?autoplay=1" : ""}`}
+            className="w-full h-full"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowFullScreen
+            loading="lazy"
+          />
+        </div>
+      )}
+
       {mission && (
         <Card>
           <CardHeader className="pb-2">
