@@ -14,6 +14,7 @@ import {
 import { Badge } from "./ui/badge";
 import { Button } from "./ui/button";
 import { useState } from "react";
+import { StatusBadge } from "./status-badge";
 
 export default function LaunchItem({
   id,
@@ -39,18 +40,6 @@ export default function LaunchItem({
 
   const showImage = image && !imageError;
 
-  // launch-item.tsx 상단에 추가
-  const statusVariantMap: Record<
-    string,
-    "default" | "secondary" | "destructive" | "success" | "warning" | "blue"
-  > = {
-    "To Be Determined": "secondary",
-    "To Be Confirmed": "secondary",
-    "Go for Launch": "default",
-    "Launch Successful": "success",
-    "Launch Failure": "destructive",
-  };
-
   return (
     <Card className="mx-auto w-full mt-8 pt-0">
       <div className="aspect-video w-full overflow-hidden bg-muted flex items-center justify-center">
@@ -69,9 +58,7 @@ export default function LaunchItem({
       </div>
       <CardHeader>
         <CardAction>
-          <Badge variant={statusVariantMap[status.name] ?? "default"}>
-            {status.name}
-          </Badge>
+          <StatusBadge status={status} />
         </CardAction>
         <CardTitle>{name.split("|")[0]}</CardTitle>
         {name.split("|")[1]}
