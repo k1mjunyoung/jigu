@@ -15,6 +15,18 @@ import { Button } from "./ui/button";
 import { useEffect, useState } from "react";
 import { StatusBadge } from "./status-badge";
 import { LiveBadge } from "./live-bade";
+import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
+
+const AGENCY_LOGO: Record<number, string> = {
+  121: "/agency/spacex.svg",
+  124: "/agency/ula.svg",
+  147: "/agency/rocketlab.svg",
+  31: "/agency/isro.svg",
+  115: "/agency/arianespace.svg",
+  98: "/agency/mitsubishi.svg",
+  41: "/agency/kari.jpg",
+  88: "/agency/casc.webp",
+};
 
 export default function LaunchItem({
   id,
@@ -34,6 +46,12 @@ export default function LaunchItem({
 
   const youtubeUrl = vid_urls?.find((v) => v.source === "youtube.com");
   const isLive = webcast_live || youtubeUrl?.live === true;
+  const localLogo = AGENCY_LOGO[launch_service_provider.id];
+
+  const getFlagEmoji = (alpha2: string) =>
+    [...alpha2.toUpperCase()]
+      .map((c) => String.fromCodePoint(0x1f1e6 - 65 + c.charCodeAt(0)))
+      .join("");
 
   const formattedDate = new Date(net).toLocaleString(navigator.language, {
     timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone,
@@ -105,9 +123,31 @@ export default function LaunchItem({
           {/* {!isLive && youtubeUrl && <Badge variant="default">LIVE</Badge>} */}
           <StatusBadge status={status} />
         </CardAction>
+
         <CardTitle>{rocket.configuration.name}</CardTitle>
         <CardDescription className="text-current">
-          {launch_service_provider.name}
+          <div className="flex items-center gap-2 mb-1">
+            <Avatar className="h-6 w-6 dark:bg-white">
+              <AvatarImage
+                className="object-contain p-0.5"
+                src={localLogo ?? ""}
+                alt={launch_service_provider.name}
+              />
+              <AvatarFallback className="text-[9px]">
+                {launch_service_provider.abbrev}
+              </AvatarFallback>
+            </Avatar>
+            <span className="text-current">
+              {launch_service_provider.name}
+              {launch_service_provider.country?.[0] && (
+                <span className="ml-1">
+                  {getFlagEmoji(
+                    launch_service_provider.country[0].alpha_2_code,
+                  )}
+                </span>
+              )}
+            </span>
+          </div>
         </CardDescription>
       </CardHeader>
       <CardContent className="text-muted-foreground">

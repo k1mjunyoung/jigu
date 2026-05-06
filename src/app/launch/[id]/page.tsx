@@ -1,3 +1,4 @@
+import { CountdownTimer } from "@/components/countdown-timer";
 import { LiveBadge } from "@/components/live-bade";
 import { StatusBadge } from "@/components/status-badge";
 import { Badge } from "@/components/ui/badge";
@@ -6,6 +7,8 @@ import { getAllLaunches, getLaunchById } from "@/lib/fetch-launches";
 import type { Metadata } from "next";
 
 export const revalidate = 300;
+
+const COMPLETED_STATUS_IDS = new Set([3, 4, 7]);
 
 export async function generateMetadata({
   params,
@@ -116,6 +119,8 @@ export default async function Page({
         </div>
       </div>
 
+      {!COMPLETED_STATUS_IDS.has(status.id) && <CountdownTimer net={net} />}
+
       {/* 발사 정보 */}
       <Card>
         <CardContent className="flex flex-col gap-3 text-sm">
@@ -190,6 +195,52 @@ export default async function Page({
               {mission.description}
             </CardContent>
           )}
+        </Card>
+      )}
+
+      {/* {rocket.launcher_stage?.length > 0 && (
+        <Card>
+          <CardHeader className="pb-2">
+            <CardTitle className="text-base">부스터</CardTitle>
+          </CardHeader>
+          <CardContent className="flex flex-col gap-3 text-sm">
+            {rocket.launcher_stage.map((stage) => (
+              <div key={stage.id} className="flex flex-col gap-1">
+                <div className="flex justify-between">
+                  <span className="text-muted-foreground">시리얼</span>
+                  <span>{stage.launcher.serial_number}</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-muted-foreground">비행 횟수</span>
+                  <span>{stage.launcher_flight_number}번째</span>
+                </div>
+                {stage.landing && (
+                  <div className="flex justify-between">
+                    <span className="text-muted-foreground">착륙 예정</span>
+                    <span>{stage.landing.landing_location.name}</span>
+                  </div>
+                )}
+              </div>
+            ))}
+          </CardContent>
+        </Card>
+      )} */}
+
+      {(launch.timeline?.length ?? 0) > 0 && (
+        <Card>
+          <CardHeader className="pb-2">
+            <CardTitle className="text-base">타임라인</CardTitle>
+          </CardHeader>
+          <CardContent className="flex flex-col gap-2 text-sm">
+            {launch.timeline.map((event, i) => (
+              <div key={i} className="flex justify-between">
+                <span className="text-muted-foreground">
+                  {event.type.description}
+                </span>
+                <span className="tabular-nums">{event.relative_time}</span>
+              </div>
+            ))}
+          </CardContent>
         </Card>
       )}
     </div>
