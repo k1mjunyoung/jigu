@@ -4,7 +4,7 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { getAllLaunches, getLaunchById } from "@/lib/fetch-launches";
 
-export const revalidate = 60 * 5;
+export const revalidate = 300;
 
 export async function generateStaticParams() {
   const launches = await getAllLaunches();
