@@ -26,6 +26,7 @@ const AGENCY_LOGO: Record<number, string> = {
   98: "/agency/mitsubishi.svg",
   41: "/agency/kari.jpg",
   88: "/agency/casc.webp",
+  63: "/agency/roscosmos.png",
 };
 
 export default function LaunchItem({
