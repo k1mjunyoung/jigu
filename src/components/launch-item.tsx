@@ -17,6 +17,17 @@ import { StatusBadge } from "./status-badge";
 import { LiveBadge } from "./live-bade";
 import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
 
+const AGENCY_LOGO: Record<number, string> = {
+  121: "/agency/spacex.svg",
+  124: "/agency/ula.svg",
+  147: "/agency/rocketlab.svg",
+  31: "/agency/isro.svg",
+  115: "/agency/arianespace.svg",
+  98: "/agency/mitsubishi.svg",
+  41: "/agency/kari.jpg",
+  88: "/agency/casc.webp",
+};
+
 export default function LaunchItem({
   id,
   name,
@@ -35,6 +46,7 @@ export default function LaunchItem({
 
   const youtubeUrl = vid_urls?.find((v) => v.source === "youtube.com");
   const isLive = webcast_live || youtubeUrl?.live === true;
+  const localLogo = AGENCY_LOGO[launch_service_provider.id];
 
   const getFlagEmoji = (alpha2: string) =>
     [...alpha2.toUpperCase()]
@@ -115,12 +127,13 @@ export default function LaunchItem({
         <CardTitle>{rocket.configuration.name}</CardTitle>
         <CardDescription className="text-current">
           <div className="flex items-center gap-2 mb-1">
-            <Avatar className="h-6 w-6">
+            <Avatar className="h-6 w-6 dark:bg-white">
               <AvatarImage
-                src={launch_service_provider.logo?.thumbnail_url ?? ""}
+                className="object-contain p-0.5"
+                src={localLogo ?? ""}
                 alt={launch_service_provider.name}
               />
-              <AvatarFallback className="text-[10px]">
+              <AvatarFallback className="text-[9px]">
                 {launch_service_provider.abbrev}
               </AvatarFallback>
             </Avatar>
