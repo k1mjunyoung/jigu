@@ -1,0 +1,536 @@
+{
+  "count": 196,
+  "next": "https://lldev.thespacedevs.com/2.3.0/launches/upcoming/?limit=1&net__gte=2026-04-30T05%3A57%3A05.342Z&offset=1&ordering=net",
+  "previous": null,
+  "results": [
+    {
+      "id": "7bffe283-a708-427d-ba0d-43ea741453b1",
+      "url": "https://lldev.thespacedevs.com/2.3.0/launches/7bffe283-a708-427d-ba0d-43ea741453b1/",
+      "name": "Ariane 64 | Amazon Leo (LE-02)",
+      "response_mode": "normal",
+      "slug": "ariane-64-amazon-leo-le-02",
+      "launch_designator": null,
+      "status": {
+        "id": 1,
+        "name": "Go for Launch",
+        "abbrev": "Go",
+        "description": "Current T-0 confirmed by official or reliable sources."
+      },
+      "last_updated": "2026-04-25T14:45:02Z",
+      "net": "2026-04-30T08:08:00Z",
+      "net_precision": {
+        "id": 1,
+        "name": "Minute",
+        "abbrev": "MIN",
+        "description": "The T-0 is accurate to the minute."
+      },
+      "window_end": "2026-04-30T08:57:00Z",
+      "window_start": "2026-04-30T08:08:00Z",
+      "image": {
+        "id": 2694,
+        "name": "Ariane 64 liftoff (LE-01)",
+        "image_url": "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/ariane_64_lifto_image_20260213070745.jpg",
+        "thumbnail_url": "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/ariane_64_lifto_image_thumbnail_20260213070746.jpeg",
+        "credit": "ESA/CNES/Arianespace/ArianeGroup/Optique video du CSG–P. Piron",
+        "license": {
+          "id": 2,
+          "name": "ESA Standard Licence",
+          "priority": 2,
+          "link": "https://www.esa.int/ESA_Multimedia/Terms_and_conditions_of_use_of_images_and_videos_available_on_the_esa_website"
+        },
+        "single_use": false,
+        "variants": []
+      },
+      "infographic": null,
+      "probability": null,
+      "weather_concerns": null,
+      "failreason": "",
+      "hashtag": "VA268",
+      "launch_service_provider": {
+        "response_mode": "list",
+        "id": 115,
+        "url": "https://lldev.thespacedevs.com/2.3.0/agencies/115/",
+        "name": "Arianespace",
+        "abbrev": "ASA",
+        "type": {
+          "id": 3,
+          "name": "Commercial"
+        }
+      },
+      "rocket": {
+        "id": 8463,
+        "configuration": {
+          "response_mode": "list",
+          "id": 116,
+          "url": "https://lldev.thespacedevs.com/2.3.0/launcher_configurations/116/",
+          "name": "Ariane 64",
+          "families": [
+            {
+              "response_mode": "list",
+              "id": 59,
+              "name": "Ariane"
+            },
+            {
+              "response_mode": "list",
+              "id": 62,
+              "name": "Ariane 6"
+            }
+          ],
+          "full_name": "Ariane 64",
+          "variant": "64"
+        }
+      },
+      "mission": {
+        "id": 7052,
+        "name": "Amazon Leo (LE-02)",
+        "type": "Communications",
+        "description": "Amazon Leo, formerly known as Project Kuiper, is a mega constellation of satellites in Low Earth Orbit that will offer broadband internet access, this constellation will be managed by Kuiper Systems LLC, a subsidiary of Amazon. This constellation is planned to be composed of 3,276 satellites. The satellites are projected to be placed in 98 orbital planes in three orbital layers, one at 590 km, 610 km and 630 km altitude.\r\n\r\n32 satellites are carried on this launch.",
+        "image": null,
+        "orbit": {
+          "id": 8,
+          "name": "Low Earth Orbit",
+          "abbrev": "LEO",
+          "celestial_body": {
+            "response_mode": "list",
+            "id": 1,
+            "name": "Earth"
+          }
+        },
+        "agencies": [
+          {
+            "response_mode": "normal",
+            "id": 1058,
+            "url": "https://lldev.thespacedevs.com/2.3.0/agencies/1058/",
+            "name": "Amazon Leo",
+            "abbrev": "Amazon",
+            "type": {
+              "id": 5,
+              "name": "Private"
+            },
+            "featured": false,
+            "country": [
+              {
+                "id": 2,
+                "name": "United States of America",
+                "alpha_2_code": "US",
+                "alpha_3_code": "USA",
+                "nationality_name": "American",
+                "nationality_name_composed": "Americano"
+              }
+            ],
+            "description": "Amazon Leo, formerly known as Kuiper Systems LLC and Project Kuiper, is a subsidiary of Amazon that was established in 2019 to deploy a large satellite internet constellation to provide low-latency broadband internet connectivity.",
+            "administrator": "President: Rajeev Badyal",
+            "founding_year": 2019,
+            "launchers": "",
+            "spacecraft": "",
+            "parent": null,
+            "image": null,
+            "logo": null,
+            "social_logo": {
+              "id": 2550,
+              "name": "Amazon Leo social logo",
+              "image_url": "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/amazon_leo_soci_image_20251117075814.png",
+              "thumbnail_url": "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/amazon_leo_soci_image_thumbnail_20251117075815.png",
+              "credit": "Amazon Leo",
+              "license": {
+                "id": 1,
+                "name": "Unknown",
+                "priority": 9,
+                "link": null
+              },
+              "single_use": true,
+              "variants": []
+            },
+            "total_launch_count": 0,
+            "consecutive_successful_launches": 0,
+            "successful_launches": 0,
+            "failed_launches": 0,
+            "pending_launches": 0,
+            "consecutive_successful_landings": 0,
+            "successful_landings": 0,
+            "failed_landings": 0,
+            "attempted_landings": 0,
+            "successful_landings_spacecraft": 0,
+            "failed_landings_spacecraft": 0,
+            "attempted_landings_spacecraft": 0,
+            "successful_landings_payload": 0,
+            "failed_landings_payload": 0,
+            "attempted_landings_payload": 0,
+            "info_url": "https://leo.amazon.com/",
+            "wiki_url": "https://en.wikipedia.org/wiki/Kuiper_Systems",
+            "social_media_links": [
+              {
+                "id": 335,
+                "social_media": {
+                  "id": 3,
+                  "name": "Homepage",
+                  "url": null,
+                  "logo": null
+                },
+                "url": "https://leo.amazon.com/"
+              },
+              {
+                "id": 336,
+                "social_media": {
+                  "id": 4,
+                  "name": "LinkedIn",
+                  "url": "https://www.linkedin.com/",
+                  "logo": {
+                    "id": 2321,
+                    "name": "LinkedIn logo",
+                    "image_url": "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/linkedin_logo_image_20250211191111.png",
+                    "thumbnail_url": "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/linkedin_logo_image_thumbnail_20250211191112.png",
+                    "credit": "LinkedIn",
+                    "license": {
+                      "id": 1,
+                      "name": "Unknown",
+                      "priority": 9,
+                      "link": null
+                    },
+                    "single_use": true,
+                    "variants": []
+                  }
+                },
+                "url": "https://www.linkedin.com/showcase/amazonleo/"
+              },
+              {
+                "id": 337,
+                "social_media": {
+                  "id": 2,
+                  "name": "Instagram",
+                  "url": "https://instagram.com",
+                  "logo": {
+                    "id": 2322,
+                    "name": "Instagram logo",
+                    "image_url": "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/instagram_logo_image_20250211191139.png",
+                    "thumbnail_url": "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/instagram_logo_image_thumbnail_20250211191139.png",
+                    "credit": "Instagram",
+                    "license": {
+                      "id": 1,
+                      "name": "Unknown",
+                      "priority": 9,
+                      "link": null
+                    },
+                    "single_use": true,
+                    "variants": []
+                  }
+                },
+                "url": "https://www.instagram.com/amazonleo_/"
+              },
+              {
+                "id": 338,
+                "social_media": {
+                  "id": 1,
+                  "name": "X",
+                  "url": "https://x.com",
+                  "logo": {
+                    "id": 2320,
+                    "name": "X logo",
+                    "image_url": "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/x_logo_image_20250211191027.jpg",
+                    "thumbnail_url": "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/x_logo_image_thumbnail_20250211191027.jpeg",
+                    "credit": "X",
+                    "license": {
+                      "id": 1,
+                      "name": "Unknown",
+                      "priority": 9,
+                      "link": null
+                    },
+                    "single_use": true,
+                    "variants": []
+                  }
+                },
+                "url": "https://x.com/Amazonleo"
+              },
+              {
+                "id": 339,
+                "social_media": {
+                  "id": 6,
+                  "name": "Youtube",
+                  "url": "https://www.youtube.com/",
+                  "logo": {
+                    "id": 2356,
+                    "name": "YouTube logo",
+                    "image_url": "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/youtube_logo_image_20250321073112.png",
+                    "thumbnail_url": "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/youtube_logo_image_thumbnail_20250321073112.png",
+                    "credit": "YouTube",
+                    "license": {
+                      "id": 1,
+                      "name": "Unknown",
+                      "priority": 9,
+                      "link": null
+                    },
+                    "single_use": true,
+                    "variants": []
+                  }
+                },
+                "url": "https://www.youtube.com/@ProjectKuiper"
+              }
+            ]
+          }
+        ],
+        "info_urls": [],
+        "vid_urls": []
+      },
+      "pad": {
+        "id": 67,
+        "url": "https://lldev.thespacedevs.com/2.3.0/pads/67/",
+        "active": true,
+        "agencies": [
+          {
+            "response_mode": "normal",
+            "id": 115,
+            "url": "https://lldev.thespacedevs.com/2.3.0/agencies/115/",
+            "name": "Arianespace",
+            "abbrev": "ASA",
+            "type": {
+              "id": 3,
+              "name": "Commercial"
+            },
+            "featured": true,
+            "country": [
+              {
+                "id": 1,
+                "name": "France",
+                "alpha_2_code": "FR",
+                "alpha_3_code": "FRA",
+                "nationality_name": "French",
+                "nationality_name_composed": "Franco"
+              }
+            ],
+            "description": "Arianespace SA is a multinational company founded in 1980 as the world's first commercial launch service provider. It undertakes the production, operation, and marketing of the Ariane programme. Their vehicles launch exclusively from French Guiana in South America.",
+            "administrator": "CEO: David Cavaillolès",
+            "founding_year": 1980,
+            "launchers": "Ariane | Vega",
+            "spacecraft": "",
+            "parent": "ArianeGroup",
+            "image": {
+              "id": 2694,
+              "name": "Ariane 64 liftoff (LE-01)",
+              "image_url": "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/ariane_64_lifto_image_20260213070745.jpg",
+              "thumbnail_url": "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/ariane_64_lifto_image_thumbnail_20260213070746.jpeg",
+              "credit": "ESA/CNES/Arianespace/ArianeGroup/Optique video du CSG–P. Piron",
+              "license": {
+                "id": 2,
+                "name": "ESA Standard Licence",
+                "priority": 2,
+                "link": "https://www.esa.int/ESA_Multimedia/Terms_and_conditions_of_use_of_images_and_videos_available_on_the_esa_website"
+              },
+              "single_use": false,
+              "variants": []
+            },
+            "logo": {
+              "id": 108,
+              "name": "Arianespace blue logo",
+              "image_url": "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/arianespace_logo_20210603173752.png",
+              "thumbnail_url": "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305184909.png",
+              "credit": "Arianespace",
+              "license": {
+                "id": 1,
+                "name": "Unknown",
+                "priority": 9,
+                "link": null
+              },
+              "single_use": true,
+              "variants": [
+                {
+                  "id": 11,
+                  "type": {
+                    "id": 1,
+                    "name": "transparent for light background"
+                  },
+                  "image_url": "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/image_variants/arianespace_log_image_20250211184850.png"
+                },
+                {
+                  "id": 12,
+                  "type": {
+                    "id": 2,
+                    "name": "transparent for dark background"
+                  },
+                  "image_url": "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/image_variants/arianespace_log_image_20250211184853.png"
+                }
+              ]
+            },
+            "social_logo": {
+              "id": 39,
+              "name": "Arianespace social logo",
+              "image_url": "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/arianespace_nation_20230530190314.jpg",
+              "thumbnail_url": "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305184728.jpeg",
+              "credit": "Arianespace",
+              "license": {
+                "id": 1,
+                "name": "Unknown",
+                "priority": 9,
+                "link": null
+              },
+              "single_use": true,
+              "variants": []
+            }
+          }
+        ],
+        "name": "Ariane Launch Area 4",
+        "image": {
+          "id": 1978,
+          "name": "ELA-4",
+          "image_url": "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/ela-4_image_20240310184036.jpg",
+          "thumbnail_url": "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/ela-4_image_thumbnail_20240310184037.jpeg",
+          "credit": "ESA/CNES/Arianespace/Optique Vidéo du CSG - P. PIRON",
+          "license": {
+            "id": 2,
+            "name": "ESA Standard Licence",
+            "priority": 2,
+            "link": "https://www.esa.int/ESA_Multimedia/Terms_and_conditions_of_use_of_images_and_videos_available_on_the_esa_website"
+          },
+          "single_use": true,
+          "variants": []
+        },
+        "description": "ELA-4, is a launch pad and associated facilities at the Centre Spatial Guyanais in French Guiana. The complex is composed of a launch pad with mobile gantry, an horizontal assembly building and a dedicated launch operations building. ELA-4 is operated by Arianespace as part of the Ariane 6 program.",
+        "info_url": null,
+        "wiki_url": "https://en.wikipedia.org/wiki/Guiana_Space_Centre",
+        "map_url": "https://www.google.com/maps?q=5.256319,-52.786838",
+        "latitude": 5.256319,
+        "longitude": -52.786838,
+        "country": {
+          "id": 50,
+          "name": "French Guiana",
+          "alpha_2_code": "GF",
+          "alpha_3_code": "GUF",
+          "nationality_name": "French Guianan",
+          "nationality_name_composed": "Franco-Guiano"
+        },
+        "map_image": "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/map_images/pad_67_20200803143559.jpg",
+        "total_launch_count": 6,
+        "orbital_launch_attempt_count": 6,
+        "fastest_turnaround": "P42DT7H59M41S",
+        "location": {
+          "response_mode": "normal",
+          "id": 13,
+          "url": "https://lldev.thespacedevs.com/2.3.0/locations/13/",
+          "name": "Guiana Space Centre, French Guiana",
+          "celestial_body": {
+            "response_mode": "normal",
+            "id": 1,
+            "name": "Earth",
+            "type": {
+              "id": 1,
+              "name": "Planet"
+            },
+            "diameter": 12742000.0,
+            "mass": 5.972168e24,
+            "gravity": 9.80655,
+            "length_of_day": "1 00:00:00",
+            "atmosphere": true,
+            "image": {
+              "id": 2040,
+              "name": "Earth (Apollo 17)",
+              "image_url": "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/earth_2528apol_image_20240402194304.jpeg",
+              "thumbnail_url": "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/earth_2528apol_image_thumbnail_20240402194305.jpeg",
+              "credit": "NASA",
+              "license": {
+                "id": 4,
+                "name": "NASA Image and Media Guidelines",
+                "priority": 0,
+                "link": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+              },
+              "single_use": true,
+              "variants": []
+            },
+            "description": "Earth is the third planet from the Sun and the only astronomical object known to harbor life.",
+            "wiki_url": "https://en.wikipedia.org/wiki/Earth",
+            "total_attempted_launches": 7492,
+            "successful_launches": 6936,
+            "failed_launches": 556,
+            "total_attempted_landings": 1298,
+            "successful_landings": 1251,
+            "failed_landings": 47
+          },
+          "active": true,
+          "country": {
+            "id": 50,
+            "name": "French Guiana",
+            "alpha_2_code": "GF",
+            "alpha_3_code": "GUF",
+            "nationality_name": "French Guianan",
+            "nationality_name_composed": "Franco-Guiano"
+          },
+          "description": "The Guiana Space Centre is a European spaceport to the northwest of Kourou in French Guiana, a region of France in South America. Kourou is located at a latitude of 5°. In operation since 1968, it is a suitable location for a spaceport because of its equatorial location and open sea to the east.",
+          "image": {
+            "id": 2203,
+            "name": "Vega & Ariane 5 pads at the Guiana Space Centre",
+            "image_url": "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/vega_2526_aria_image_20240918154413.jpg",
+            "thumbnail_url": "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/vega_2526_aria_image_thumbnail_20240918154414.jpeg",
+            "credit": "ESA/S. Corvaja",
+            "license": {
+              "id": 2,
+              "name": "ESA Standard Licence",
+              "priority": 2,
+              "link": "https://www.esa.int/ESA_Multimedia/Terms_and_conditions_of_use_of_images_and_videos_available_on_the_esa_website"
+            },
+            "single_use": true,
+            "variants": []
+          },
+          "map_image": "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/map_images/location_13_20200803142412.jpg",
+          "longitude": -52.6903,
+          "latitude": 5.169,
+          "timezone_name": "America/Cayenne",
+          "total_launch_count": 331,
+          "total_landing_count": 0
+        }
+      },
+      "webcast_live": false,
+      "program": [
+        {
+          "response_mode": "normal",
+          "id": 27,
+          "url": "https://lldev.thespacedevs.com/2.3.0/programs/27/",
+          "name": "Amazon Leo",
+          "image": {
+            "id": 1898,
+            "name": "Amazon Kuiper dish",
+            "image_url": "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/project2520kui_program_20231228165031.jpeg",
+            "thumbnail_url": "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305194059.jpeg",
+            "credit": "Amazon",
+            "license": {
+              "id": 1,
+              "name": "Unknown",
+              "priority": 9,
+              "link": null
+            },
+            "single_use": true,
+            "variants": []
+          },
+          "info_url": "https://en.wikipedia.org/wiki/Kuiper_Systems",
+          "wiki_url": "https://aboutamazon.com/what-we-do/devices-services/project-kuiper",
+          "description": "Amazon Leo is a satellite internet constellation aimed at providing high-speed, low-latency broadband connectivity to underserved and remote areas globally. The project involves deploying a constellation of low Earth orbit (LEO) satellites to create a satellite internet network capable of delivering reliable internet access.",
+          "agencies": [
+            {
+              "response_mode": "list",
+              "id": 1058,
+              "url": "https://lldev.thespacedevs.com/2.3.0/agencies/1058/",
+              "name": "Amazon Leo",
+              "abbrev": "Amazon",
+              "type": {
+                "id": 5,
+                "name": "Private"
+              }
+            }
+          ],
+          "start_date": "2023-10-16T18:06:00Z",
+          "end_date": null,
+          "mission_patches": [],
+          "type": {
+            "id": 3,
+            "name": "Communication Constellation"
+          }
+        }
+      ],
+      "orbital_launch_attempt_count": 7278,
+      "location_launch_attempt_count": 332,
+      "pad_launch_attempt_count": 7,
+      "agency_launch_attempt_count": 326,
+      "orbital_launch_attempt_count_year": 105,
+      "location_launch_attempt_count_year": 2,
+      "pad_launch_attempt_count_year": 2,
+      "agency_launch_attempt_count_year": 2
+    }
+  ]
+}

@@ -1,0 +1,165 @@
+import { LiveBadge } from "@/components/live-bade";
+import { StatusBadge } from "@/components/status-badge";
+import { Badge } from "@/components/ui/badge";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { getAllLaunches, getLaunchById } from "@/lib/fetch-launches";
+
+export const revalidate = 60 * 5;
+
+export async function generateStaticParams() {
+  const launches = await getAllLaunches();
+
+  return launches.map((launch) => ({
+    id: launch.id,
+  }));
+}
+
+export default async function Page({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
+  const { id } = await params;
+
+  const launch = await getLaunchById(id);
+  if (!launch) return <div>Not found</div>;
+
+  const {
+    name,
+    status,
+    net,
+    rocket,
+    launch_service_provider,
+    mission,
+    pad,
+    image,
+    vid_urls,
+    webcast_live,
+  } = launch;
+
+  const youtubeVid = vid_urls?.find((v) => v.source === "youtube.com");
+  const youtubeId = youtubeVid?.url.match(/[?&]v=([^&]+)/)?.[1] ?? null;
+  const isLive = webcast_live || youtubeVid?.live === true;
+
+  const formattedDate = new Date(net).toLocaleString("ko-KR", {
+    timeZone: "Asia/Seoul",
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false,
+  });
+
+  return (
+    <div className="flex flex-col gap-4">
+      {/* Hero */}
+      <div
+        className="aspect-video w-full overflow-hidden bg-muted flex items-center justify-center"
+        style={{
+          backgroundImage: image ? `url('${image.image_url}')` : "none",
+        }}
+      >
+        {image ? (
+          <img
+            src={image.image_url}
+            alt={name}
+            className="w-full h-full object-cover brightness-60 dark:brightness-90"
+          />
+        ) : (
+          <span className="text-muted-foreground text-sm font-medium">
+            NO IMAGE
+          </span>
+        )}
+      </div>
+
+      {/* 타이틀 */}
+      <div className="flex flex-col gap-2">
+        <h1 className="text-4xl font-black">{rocket.configuration.name}</h1>
+        <div>{mission?.name}</div>
+
+        <div className="flex gap-1">
+          {isLive && <LiveBadge />}
+          <StatusBadge status={status} />
+        </div>
+      </div>
+
+      {/* 발사 정보 */}
+      <Card>
+        <CardContent className="flex flex-col gap-3 text-sm">
+          <div className="flex gap-3">
+            <span
+              className="text-muted-foreground min-w-[60px]
+  shrink-0"
+            >
+              발사 예정
+            </span>
+            <span>{formattedDate}</span>
+          </div>
+          <div className="flex gap-3">
+            <span
+              className="text-muted-foreground min-w-[60px]
+  shrink-0"
+            >
+              로켓
+            </span>
+            <span>{rocket.configuration.name}</span>
+          </div>
+          <div className="flex gap-3">
+            <span
+              className="text-muted-foreground min-w-[60px]
+  shrink-0"
+            >
+              기관
+            </span>
+            <span>{launch_service_provider.name}</span>
+          </div>
+          <div className="flex gap-3">
+            <span
+              className="text-muted-foreground min-w-[60px]
+  shrink-0"
+            >
+              발사장
+            </span>
+            <span>
+              {pad.name} · {pad.location.name}
+            </span>
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* 미션 */}
+      {youtubeId && (
+        <div className="aspect-video w-full overflow-hidden rounded-lg">
+          <iframe
+            src={`https://www.youtube.com/embed/${youtubeId}${isLive ? "?autoplay=1" : ""}`}
+            className="w-full h-full"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowFullScreen
+            loading="lazy"
+          />
+        </div>
+      )}
+
+      {mission && (
+        <Card>
+          <CardHeader className="pb-2">
+            <CardTitle className="text-base">Mission</CardTitle>
+            {mission.name}
+            {mission.orbit && (
+              <Badge variant="outline">{mission.orbit.name}</Badge>
+            )}
+          </CardHeader>
+          {mission.description && (
+            <CardContent
+              className="text-sm text-muted-foreground
+  leading-relaxed whitespace-pre-line"
+            >
+              {mission.description}
+            </CardContent>
+          )}
+        </Card>
+      )}
+    </div>
+  );
+}

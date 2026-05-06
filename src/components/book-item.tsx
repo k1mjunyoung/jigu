@@ -1,6 +1,5 @@
-import type { BookData } from "@/types";
+import type { BookData } from "@/types/books";
 import Link from "next/link";
-import style from "./book-item.module.css";
 
 export default function BookItem({
   id,
@@ -12,13 +11,13 @@ export default function BookItem({
   coverImgUrl,
 }: BookData) {
   return (
-    <Link className={style.container} href={`/book/${id}`}>
-      <img src={coverImgUrl} />
+    <Link href={`/book/${id}`} className="flex gap-[15px] py-5 px-[10px] border-b border-[rgb(220,220,220)]">
+      <img src={coverImgUrl} className="w-20" />
       <div>
-        <div className={style.title}>{title}</div>
-        <div className={style.subTitle}>{subTitle}</div>
+        <div className="font-bold">{title}</div>
+        <div className="break-keep">{subTitle}</div>
         <br />
-        <div className={style.author}>
+        <div className="text-muted-foreground">
           {author} | {publisher}
         </div>
       </div>

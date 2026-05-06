@@ -1,0 +1,49 @@
+import LaunchItem from "@/components/launch-item";
+import { getAllLaunches } from "@/lib/fetch-launches";
+
+export default async function Home() {
+  const launches = await getAllLaunches();
+  const now = new Date().toISOString();
+
+  const upcomingLaunches = launches
+    .filter((launch) => launch.net >= now)
+    .sort((a, b) => a.net.localeCompare(b.net))
+    .slice(0, 5);
+
+  const previousLaunches = launches
+    .filter((launch) => launch.net < now)
+    .slice(0, 10);
+
+  return (
+    <div className="flex flex-col gap-32 mt-8">
+      <section>
+        <h1 className="text-4xl font-black mb-0 flex items-center">
+          <span className="relative flex h-4 w-4 mr-1">
+            <span
+              className="animate-ping absolute inline-flex h-full
+  w-full rounded-full bg-green-500 opacity-75"
+            />
+            <span
+              className="relative inline-flex h-4 w-4 rounded-full
+   bg-green-500"
+            />
+          </span>
+          UPCOMING LAUNCHES
+        </h1>
+        <div>
+          {upcomingLaunches.map((launch) => (
+            <LaunchItem key={launch.id} {...launch} />
+          ))}
+        </div>
+      </section>
+      <section>
+        <h1 className="text-4xl font-black mb-0">COMPLETED LAUNCHES</h1>
+        <div>
+          {previousLaunches.map((launch) => (
+            <LaunchItem key={launch.id} {...launch} />
+          ))}
+        </div>
+      </section>
+    </div>
+  );
+}
