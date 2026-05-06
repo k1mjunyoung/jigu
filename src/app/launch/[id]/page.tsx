@@ -3,8 +3,40 @@ import { StatusBadge } from "@/components/status-badge";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { getAllLaunches, getLaunchById } from "@/lib/fetch-launches";
+import type { Metadata } from "next";
 
 export const revalidate = 300;
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}): Promise<Metadata> {
+  const { id } = await params;
+  const launch = await getLaunchById(id);
+
+  if (!launch) return { title: "발사 정보를 찾을 수 없습니다" };
+
+  const description =
+    launch.mission?.description?.slice(0, 160) ??
+    `${launch.rocket.configuration.name} 발사 — ${launch.launch_service_provider.name}`;
+
+  return {
+    title: launch.name,
+    description,
+    openGraph: {
+      title: launch.name,
+      description,
+      images: launch.image ? [{ url: launch.image.image_url }] : [],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: launch.name,
+      description,
+      images: launch.image ? [launch.image.image_url] : [],
+    },
+  };
+}
 
 export async function generateStaticParams() {
   const launches = await getAllLaunches();

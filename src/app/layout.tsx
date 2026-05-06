@@ -3,11 +3,41 @@ import Link from "next/link";
 import { JetBrains_Mono } from "next/font/google";
 import { cn } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
+import type { Metadata } from "next";
+import { siteConfig } from "@/config/site";
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
   variable: "--font-mono",
 });
+
+export const metadata: Metadata = {
+  title: {
+    default: siteConfig.title,
+    template: `%s | ${siteConfig.name}`,
+  },
+  description: siteConfig.description,
+  keywords: siteConfig.keywords,
+  authors: [{ name: siteConfig.creator }],
+  creator: siteConfig.creator,
+  openGraph: {
+    title: siteConfig.title,
+    description: siteConfig.description,
+    url: siteConfig.url,
+    siteName: siteConfig.name,
+    locale: "ko_KR",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: siteConfig.title,
+    description: siteConfig.description,
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
+};
 
 export default function RootLayout({
   children,
@@ -27,7 +57,11 @@ export default function RootLayout({
             </h1>
           </header>
           <main>{children}</main>
-          <footer className="py-24">©2026 JIGU.DEV</footer>
+          <footer className="py-24 flex flex-wrap gap-4 text-sm text-muted-foreground">
+            <span>©2026 JIGU.DEV</span>
+            <Link href="/about">About</Link>
+            <Link href="/privacy-policy">개인정보처리방침</Link>
+          </footer>
         </div>
       </body>
     </html>

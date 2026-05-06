@@ -17,7 +17,7 @@ export default async function Home() {
   return (
     <div className="flex flex-col gap-32 mt-8">
       <section>
-        <h1 className="text-4xl font-black mb-0 flex items-center">
+        <h1 className="text-3xl font-black mb-0 flex items-center">
           <span className="relative flex h-4 w-4 mr-1">
             <span
               className="animate-ping absolute inline-flex h-full
@@ -37,7 +37,7 @@ export default async function Home() {
         </div>
       </section>
       <section>
-        <h1 className="text-4xl font-black mb-0">COMPLETED LAUNCHES</h1>
+        <h1 className="text-3xl font-black mb-0">COMPLETED LAUNCHES</h1>
         <div>
           {previousLaunches.map((launch) => (
             <LaunchItem key={launch.id} {...launch} />
