@@ -53,8 +53,7 @@ export default function LaunchItem({
 
     const update = () => {
       const diff = target - Date.now();
-
-      setCountdown(diff > 0 ? diff : null);
+      setCountdown(diff);
     };
 
     update();
@@ -63,7 +62,8 @@ export default function LaunchItem({
   }, [net]);
 
   const formatCountdown = (ms: number) => {
-    const s = Math.floor(ms / 1000);
+    const abs = Math.abs(ms); // 음수여도 절댓값으로 계산
+    const s = Math.floor(abs / 1000);
     const d = Math.floor(s / 86400);
     const h = Math.floor((s % 86400) / 3600);
     const m = Math.floor((s % 3600) / 60);
@@ -73,8 +73,15 @@ export default function LaunchItem({
       2,
       "0",
     )}:${String(m).padStart(2, "0")}:${String(sec).padStart(2, "0")}`;
-    return d > 0 ? `D-${d}  ${hms}` : hms;
+
+    if (ms >= 0) {
+      return d > 0 ? `D-${d}` : `T-${hms}`;
+    } else {
+      return d > 0 ? `D+${d}` : `T+${hms}`;
+    }
   };
+
+  const hasResult = [3, 4, 7].includes(status.id);
 
   return (
     <Card className="mx-auto w-full mt-8 pt-0">
@@ -110,10 +117,8 @@ export default function LaunchItem({
       <CardFooter className="flex flex-col gap-2">
         <div className="flex flex-col items-center">
           <p className="text-muted-foreground">{formattedDate}</p>
-          {countdown !== null && (
-            <p className="text-sm tabular-nums">
-              T-{formatCountdown(countdown)}
-            </p>
+          {countdown !== null && !hasResult && (
+            <p className="text-sm tabular-nums">{formatCountdown(countdown)}</p>
           )}
         </div>
         <Button asChild variant="outline" className="w-full">
