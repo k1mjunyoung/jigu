@@ -111,7 +111,9 @@ export default function LaunchItem({
         <div className="flex flex-col items-center">
           <p className="text-muted-foreground">{formattedDate}</p>
           {countdown !== null && (
-            <p className="text-sm tabular-nums">{formatCountdown(countdown)}</p>
+            <p className="text-sm tabular-nums">
+              T-{formatCountdown(countdown)}
+            </p>
           )}
         </div>
         <Button asChild variant="outline" className="w-full">
