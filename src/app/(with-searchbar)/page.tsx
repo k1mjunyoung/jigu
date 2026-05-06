@@ -3,15 +3,15 @@ import { getAllLaunches } from "@/lib/fetch-launches";
 
 export default async function Home() {
   const launches = await getAllLaunches();
-  const now = new Date().toISOString();
+  const COMPLETED_STATUS_IDS = new Set([3, 4, 7]);
 
   const upcomingLaunches = launches
-    .filter((launch) => launch.net >= now)
+    .filter((launch) => !COMPLETED_STATUS_IDS.has(launch.status.id))
     .sort((a, b) => a.net.localeCompare(b.net))
     .slice(0, 5);
 
   const previousLaunches = launches
-    .filter((launch) => launch.net < now)
+    .filter((launch) => COMPLETED_STATUS_IDS.has(launch.status.id))
     .slice(0, 10);
 
   return (
