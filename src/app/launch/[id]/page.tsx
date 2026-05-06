@@ -75,7 +75,9 @@ export default async function Page({
 
       {/* 타이틀 */}
       <div className="flex flex-col gap-2">
-        <h1 className="text-xl font-bold">{name}</h1>
+        <h1 className="text-4xl font-black">{rocket.configuration.name}</h1>
+        <div>{mission?.name}</div>
+
         <div className="flex gap-1">
           {isLive && <LiveBadge />}
           <StatusBadge status={status} />
@@ -84,7 +86,7 @@ export default async function Page({
 
       {/* 발사 정보 */}
       <Card>
-        <CardContent className="flex flex-col gap-3 pt-6 text-sm">
+        <CardContent className="flex flex-col gap-3 text-sm">
           <div className="flex gap-3">
             <span
               className="text-muted-foreground min-w-[60px]
@@ -142,7 +144,8 @@ export default async function Page({
       {mission && (
         <Card>
           <CardHeader className="pb-2">
-            <CardTitle className="text-base">{mission.name}</CardTitle>
+            <CardTitle className="text-base">Mission</CardTitle>
+            {mission.name}
             {mission.orbit && (
               <Badge variant="outline">{mission.orbit.name}</Badge>
             )}
