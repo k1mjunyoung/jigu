@@ -15,6 +15,7 @@ import { Button } from "./ui/button";
 import { useEffect, useState } from "react";
 import { StatusBadge } from "./status-badge";
 import { LiveBadge } from "./live-bade";
+import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
 
 export default function LaunchItem({
   id,
@@ -34,6 +35,11 @@ export default function LaunchItem({
 
   const youtubeUrl = vid_urls?.find((v) => v.source === "youtube.com");
   const isLive = webcast_live || youtubeUrl?.live === true;
+
+  const getFlagEmoji = (alpha2: string) =>
+    [...alpha2.toUpperCase()]
+      .map((c) => String.fromCodePoint(0x1f1e6 - 65 + c.charCodeAt(0)))
+      .join("");
 
   const formattedDate = new Date(net).toLocaleString(navigator.language, {
     timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone,
@@ -105,9 +111,30 @@ export default function LaunchItem({
           {/* {!isLive && youtubeUrl && <Badge variant="default">LIVE</Badge>} */}
           <StatusBadge status={status} />
         </CardAction>
+
         <CardTitle>{rocket.configuration.name}</CardTitle>
         <CardDescription className="text-current">
-          {launch_service_provider.name}
+          <div className="flex items-center gap-2 mb-1">
+            <Avatar className="h-6 w-6">
+              <AvatarImage
+                src={launch_service_provider.logo?.thumbnail_url ?? ""}
+                alt={launch_service_provider.name}
+              />
+              <AvatarFallback className="text-[10px]">
+                {launch_service_provider.abbrev}
+              </AvatarFallback>
+            </Avatar>
+            <span className="text-current">
+              {launch_service_provider.name}
+              {launch_service_provider.country?.[0] && (
+                <span className="ml-1">
+                  {getFlagEmoji(
+                    launch_service_provider.country[0].alpha_2_code,
+                  )}
+                </span>
+              )}
+            </span>
+          </div>
         </CardDescription>
       </CardHeader>
       <CardContent className="text-muted-foreground">
