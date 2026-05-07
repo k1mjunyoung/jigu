@@ -49,10 +49,13 @@ export default function PrivacyPolicyPage() {
       <div className="flex flex-col gap-2">
         <h2 className="text-lg font-bold">문의</h2>
         <p className="text-muted-foreground">
-          개인정보 관련 문의는 사이트 운영자(jigu.dev)에게 연락하세요.
+          개인정보 관련 문의는 사이트 운영자(jigudevelopers@gmail.com)에게
+          연락하세요.
         </p>
       </div>
-      <p className="text-muted-foreground/60 text-xs">최종 수정일: 2026년 5월 6일</p>
+      <p className="text-muted-foreground/60 text-xs">
+        최종 수정일: 2026년 5월 6일
+      </p>
     </div>
   );
 }
