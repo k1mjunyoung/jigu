@@ -49,7 +49,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={cn("dark", "font-mono", jetbrainsMono.variable)}>
+    <html lang="ko" className={cn("dark", "font-mono", jetbrainsMono.variable)}>
       <body>
         <div className="max-w-[768px] px-4 min-h-screen mx-auto bg-background">
           <header>

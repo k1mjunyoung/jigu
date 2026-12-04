@@ -5,6 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { getAllLaunches, getLaunchById } from "@/lib/fetch-launches";
 import type { Metadata } from "next";
+import { formatLaunchTime, isDawnInKorea } from "@/lib/format-time";
 
 export const revalidate = 300;
 
@@ -76,15 +77,7 @@ export default async function Page({
   const youtubeId = youtubeVid?.url.match(/[?&]v=([^&]+)/)?.[1] ?? null;
   const isLive = webcast_live || youtubeVid?.live === true;
 
-  const formattedDate = new Date(net).toLocaleString("ko-KR", {
-    timeZone: "Asia/Seoul",
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-    hour: "2-digit",
-    minute: "2-digit",
-    hour12: false,
-  });
+  const precision = launch.net_precision?.abbrev;
 
   return (
     <div className="flex flex-col gap-4">
@@ -119,7 +112,7 @@ export default async function Page({
         </div>
       </div>
 
-      {!COMPLETED_STATUS_IDS.has(status.id) && <CountdownTimer net={net} />}
+      {!COMPLETED_STATUS_IDS.has(status.id) && <CountdownTimer net={net} precision={precision} />}
 
       {/* 발사 정보 */}
       <Card>
@@ -131,7 +124,14 @@ export default async function Page({
             >
               발사 예정
             </span>
-            <span>{formattedDate}</span>
+            <span>
+              {formatLaunchTime(net, precision)}
+              {isDawnInKorea(net, precision) && (
+                <Badge variant="secondary" className="ml-2">
+                  새벽
+                </Badge>
+              )}
+            </span>
           </div>
           <div className="flex gap-3">
             <span
