@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { formatClock, formatDay } from "../src/lib/format-time.ts";
 import { isOptimizable } from "../src/lib/image-hosts.ts";
-import { groupByDay, pickNextLaunch, rowStatusLabel } from "../src/lib/launch-view.ts";
+import { countdownText, groupByDay, isScheduled, pickNextLaunch, rowStatusLabel } from "../src/lib/launch-view.ts";
 
 const launch = (id, net, netPrecision = "MIN", statusId = 1) => ({ id, net, netPrecision, statusId, statusName: "x" });
 const now = Date.parse("2026-12-04T16:00:00Z");
@@ -61,4 +61,17 @@ test("허용한 원본만 줄여서 보낸다", () => {
   assert.equal(isOptimizable("http://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/a.jpg"), false);
   assert.equal(isOptimizable("https://example.com/media/a.jpg"), false);
   assert.equal(isOptimizable("not a url"), false);
+});
+
+test("결과가 났거나 날짜가 없는 발사에는 카운트다운이 없다", () => {
+  assert.equal(isScheduled(launch("a", "2026-12-05T00:00:00Z")), true);
+  assert.equal(isScheduled(launch("b", "2026-12-04T00:00:00Z", "MIN", 9)), true);
+  for (const done of [3, 4, 7]) assert.equal(isScheduled(launch("c", "2026-12-01T00:00:00Z", "MIN", done)), false);
+  assert.equal(isScheduled(launch("d", "2026-12-31T00:00:00Z", "M", 2)), false);
+});
+
+test("카운트다운은 남은 시간, 지난 시간, 날짜 거리로 보여준다", () => {
+  assert.equal(countdownText(launch("a", "2026-12-04T20:17:00Z"), now), "04:17:00");
+  assert.equal(countdownText(launch("b", "2026-12-04T12:00:00Z", "MIN", 9), now), "T+04:00:00");
+  assert.equal(countdownText(launch("c", "2026-12-09T23:00:00Z", "HR"), now), "5일 뒤");
 });

@@ -19,16 +19,6 @@ const badgeVariants = cva(
         ghost:
           "hover:bg-muted hover:text-muted-foreground dark:hover:bg-muted/50",
         link: "text-primary underline-offset-4 hover:underline",
-        // Custom variants
-        success:
-          "bg-green-50 text-green-700 dark:bg-green-950 dark:text-green-300",
-        blue: "bg-blue-50 text-blue-700 dark:bg-blue-950 dark:text-blue-300",
-        sky: "bg-sky-50 text-sky-700 dark:bg-sky-950 dark:text-sky-300",
-        purple:
-          "bg-purple-50 text-purple-700 dark:bg-purple-950 dark:text-purple-300",
-        danger: "bg-red-50 text-red-700 dark:bg-red-950 dark:text-red-300",
-        warning:
-          "bg-yellow-50 text-yellow-700 dark:bg-yellow-950 dark:text-yellow-300",
       },
     },
     defaultVariants: {

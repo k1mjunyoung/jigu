@@ -1,27 +1,18 @@
-import { CountdownTimer } from "@/components/countdown-timer";
-import { LiveBadge } from "@/components/live-bade";
-import { StatusBadge } from "@/components/status-badge";
-import { Badge } from "@/components/ui/badge";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { getLaunch } from "@/lib/api";
-import type { Metadata } from "next";
-import {
-  formatLaunchTime,
-  hasCalendarDate,
-  isDawnInKorea,
-} from "@/lib/format-time";
-import { Button } from "@/components/ui/button";
-import { youtubeId } from "@/lib/videos";
-import { notFound } from "next/navigation";
 import { Comments } from "@/components/comments";
+import { DetailHero } from "@/components/detail-hero";
 import { ExpandableText } from "@/components/expandable-text";
-import { LaunchPhoto } from "@/components/launch-photo";
 import { LaunchTimeline } from "@/components/launch-timeline";
+import { Section } from "@/components/section";
+import { Badge } from "@/components/ui/badge";
+import { getLaunch } from "@/lib/api";
 import { koAgency, koLocation, koRocket } from "@/lib/korean-names";
+import { youtubeId } from "@/lib/videos";
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 
 export const revalidate = 60;
 
-const COMPLETED_STATUS_IDS = new Set([3, 4, 7]);
+const ROW = "grid grid-cols-[3.25rem_minmax(0,1fr)] gap-3 border-b py-3 text-sm";
 
 export async function generateMetadata({
   params,
@@ -67,26 +58,15 @@ export default async function Page({
   if (!launch) notFound();
 
   const {
-    name,
-    statusId,
-    statusName,
-    net,
-    netPrecision,
-    providerName,
-    rocketName,
-    padName,
-    locationId,
-    locationName,
-    missionName,
-    missionDescription,
-    missionOrbit,
-    imageUrl,
     details: { videos, links: infoLinks, timeline },
+    ...summary
   } = launch;
+  const { rocketName, padName, missionDescription, missionOrbit } = summary;
 
-  const youtubeVid = videos.find((v) => youtubeId(v.url) !== null);
-  const embedId = youtubeVid ? youtubeId(youtubeVid.url) : null;
-  const isLive = launch.webcastLive || videos.some((v) => v.live);
+  const embedId = videos.map((v) => youtubeId(v.url)).find((v) => v !== null) ?? null;
+  const isLive = summary.webcastLive || videos.some((v) => v.live);
+  const watchHref = embedId ? "#video" : videos[0]?.url;
+  const watch = watchHref ? { href: watchHref, label: isLive ? "생중계 보기" : "영상 보기" } : null;
   const links = [
     ...videos.map((v) => ({
       url: v.url,
@@ -101,145 +81,82 @@ export default async function Page({
       by: i.source,
     })),
   ];
+  const facts = [
+    { label: "로켓", value: koRocket(rocketName), original: rocketName },
+    { label: "기관", value: koAgency(summary.providerName), original: null },
+    { label: "발사장", value: koLocation(summary.locationId, summary.locationName), original: null },
+    ...(padName ? [{ label: "발사대", value: padName, original: null }] : []),
+  ];
 
   return (
-    <div className="flex flex-col gap-4">
-      <LaunchPhoto url={imageUrl} name={name} />
+    <div className="flex flex-col gap-8">
+      <DetailHero launch={{ ...summary, webcastLive: isLive }} watch={watch} />
 
-      {/* 타이틀 */}
-      <div className="flex flex-col gap-2">
-        <h1 className="text-4xl font-black">
-          {koRocket(rocketName)}
-        </h1>
-        <div>{missionName}</div>
-
-        <div className="flex gap-1">
-          {isLive && <LiveBadge />}
-          <StatusBadge id={statusId} name={statusName} />
-        </div>
-      </div>
-
-      {!COMPLETED_STATUS_IDS.has(statusId) && (
-        <CountdownTimer net={net} precision={netPrecision} />
-      )}
-
-      {!COMPLETED_STATUS_IDS.has(statusId) &&
-        hasCalendarDate(netPrecision) && (
-          <Button asChild variant="outline">
-            <a href={`/launch/${id}/calendar.ics`}>캘린더에 추가 (ICS)</a>
-          </Button>
-        )}
-
-      {/* 발사 정보 */}
-      <Card>
-        <CardContent className="flex flex-col gap-3 text-sm">
-          <div className="flex gap-3">
-            <span
-              className="text-muted-foreground min-w-[60px]
-  shrink-0"
-            >
-              발사 예정
-            </span>
-            <span>
-              {formatLaunchTime(net, netPrecision)}
-              {isDawnInKorea(net, netPrecision) && (
-                <Badge variant="secondary" className="ml-2">
-                  새벽
-                </Badge>
-              )}
-            </span>
-          </div>
-          <div className="flex gap-3">
-            <span
-              className="text-muted-foreground min-w-[60px]
-  shrink-0"
-            >
-              로켓
-            </span>
-            <span>
-              {koRocket(rocketName)}
-              {rocketName && koRocket(rocketName) !== rocketName && (
-                <span className="text-muted-foreground ml-2">{rocketName}</span>
-              )}
-            </span>
-          </div>
-          <div className="flex gap-3">
-            <span
-              className="text-muted-foreground min-w-[60px]
-  shrink-0"
-            >
-              기관
-            </span>
-            <span>{koAgency(providerName)}</span>
-          </div>
-          <div className="flex gap-3">
-            <span
-              className="text-muted-foreground min-w-[60px]
-  shrink-0"
-            >
-              발사장
-            </span>
-            <span>
-              {koLocation(locationId, locationName)} · {padName}
-            </span>
-          </div>
-        </CardContent>
-      </Card>
-
-      {/* 미션 */}
       {embedId && (
-        <div className="aspect-video w-full overflow-hidden rounded-lg">
-          <iframe
-            src={`https://www.youtube.com/embed/${embedId}${isLive ? "?autoplay=1" : ""}`}
-            title="발사 영상"
-            className="w-full h-full"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowFullScreen
-            loading="lazy"
-          />
-        </div>
+        <Section id="video" title="영상">
+          <div className="mt-3 aspect-video w-full overflow-hidden bg-muted">
+            <iframe
+              src={`https://www.youtube.com/embed/${embedId}${isLive ? "?autoplay=1" : ""}`}
+              title="발사 영상"
+              className="h-full w-full"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowFullScreen
+              loading="lazy"
+            />
+          </div>
+        </Section>
       )}
 
-      {missionName && (
-        <Card>
-          <CardHeader className="pb-2">
-            <CardTitle className="text-base">임무</CardTitle>
-            {missionName}
+      {(missionDescription || missionOrbit) && (
+        <Section title="임무">
+          <div className="flex flex-col items-start gap-3 pt-3">
             {missionOrbit && <Badge variant="outline">{missionOrbit}</Badge>}
-          </CardHeader>
-          {missionDescription && (
-            <CardContent className="text-sm text-muted-foreground">
-              <ExpandableText text={missionDescription} />
-            </CardContent>
-          )}
-        </Card>
+            {missionDescription && (
+              <div className="w-full text-sm text-muted-foreground">
+                <ExpandableText text={missionDescription} />
+              </div>
+            )}
+          </div>
+        </Section>
       )}
+
+      <Section title="발사 정보">
+        <dl>
+          {facts.map((fact) => (
+            <div key={fact.label} className={ROW}>
+              <dt className="text-muted-foreground">{fact.label}</dt>
+              <dd className="break-words">
+                {fact.value}
+                {fact.original && fact.original !== fact.value && (
+                  <span className="ml-2 text-muted-foreground">{fact.original}</span>
+                )}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </Section>
 
       {links.length > 0 && (
-        <Card>
-          <CardHeader className="pb-2">
-            <CardTitle className="text-base">라이브와 관련 링크</CardTitle>
-          </CardHeader>
-          <CardContent className="flex flex-col gap-3 text-sm">
+        <Section title="라이브와 관련 링크">
+          <ul>
             {links.map((link) => (
-              <a
-                key={link.url}
-                href={link.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex gap-3 hover:underline underline-offset-4"
-              >
-                <span className="text-muted-foreground min-w-[60px] shrink-0">
-                  {link.kind}
-                </span>
-                <span className="min-w-0 break-words">
-                  {link.label}
-                  <span className="text-muted-foreground ml-2">{link.by}</span>
-                </span>
-              </a>
+              <li key={link.url}>
+                <a
+                  href={link.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`${ROW} outline-none hover:bg-muted/50 focus-visible:ring-2 focus-visible:ring-ring`}
+                >
+                  <span className="text-muted-foreground">{link.kind}</span>
+                  <span className="min-w-0 break-words">
+                    <span className="block">{link.label}</span>
+                    {link.by && <span className="block text-xs text-muted-foreground">{link.by}</span>}
+                  </span>
+                </a>
+              </li>
             ))}
-          </CardContent>
-        </Card>
+          </ul>
+        </Section>
       )}
 
       {timeline.length > 0 && <LaunchTimeline events={timeline} open={isLive} />}

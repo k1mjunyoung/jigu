@@ -1,5 +1,5 @@
 // 홈 화면에 무엇을 어떤 순서로 보여줄지 정한다. now가 null이면 현재 시각을 모르는 서버 렌더다.
-import { hasCalendarDate, kstDay, toPrecision } from "./format-time.ts";
+import { formatCountdown, formatDuration, formatRelative, hasCalendarDate, kstDay, toPrecision } from "./format-time.ts";
 import { launchStatus } from "./launch-status.ts";
 import type { Launch } from "@/types/launch";
 
@@ -13,6 +13,19 @@ function isAhead(launch: Scheduled, now: number | null): boolean {
   const precision = toPrecision(launch.netPrecision);
   if (precision !== "time" && precision !== "hour") return true;
   return now === null || Date.parse(launch.net) > now;
+}
+
+// 결과가 아직 없고 날짜가 정해진 발사만 카운트다운과 캘린더 추가를 보여준다.
+export function isScheduled(launch: Scheduled): boolean {
+  return !launchStatus(launch.statusId, launch.statusName).completed && hasCalendarDate(launch.netPrecision);
+}
+
+// 분 단위까지 확정된 발사만 초 단위로 센다. 시각이 지났으면 "T+"로 지난 시간을 보여준다.
+export function countdownText(launch: Scheduled, now: number): string {
+  if (toPrecision(launch.netPrecision) !== "time")
+    return formatRelative(launch.net, launch.netPrecision, now) ?? "";
+  const left = Date.parse(launch.net) - now;
+  return left >= 0 ? formatDuration(left) : formatCountdown(left);
 }
 
 // 가까운 순서의 목록에서 크게 보여줄 발사를 고른다. 날짜가 정해진 발사를 먼저 고른다.

@@ -18,7 +18,7 @@ import {
   AlertDialogTrigger,
 } from "./ui/alert-dialog";
 import { Button } from "./ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "./ui/card";
+import { Section } from "./section";
 import { Textarea } from "./ui/textarea";
 
 const MAX_LENGTH = 1000;
@@ -61,13 +61,8 @@ export function Comments({ launchId }: { launchId: string }) {
   }
 
   return (
-    <Card>
-      <CardHeader className="pb-2">
-        <CardTitle className="text-base">
-          댓글{comments ? ` ${comments.length}` : ""}
-        </CardTitle>
-      </CardHeader>
-      <CardContent className="flex flex-col gap-4 text-sm">
+    <Section title={`댓글${comments ? ` ${comments.length}` : ""}`}>
+      <div className="flex flex-col gap-4 pt-3 text-sm">
         {member ? (
           <form
             className="flex flex-col gap-2"
@@ -120,9 +115,9 @@ export function Comments({ launchId }: { launchId: string }) {
         {comments?.length === 0 && (
           <p className="text-muted-foreground">아직 댓글이 없습니다.</p>
         )}
-        <ul className="flex flex-col gap-4">
+        <ul>
           {comments?.map((comment) => (
-            <li key={comment.id} className="flex flex-col gap-1">
+            <li key={comment.id} className="flex flex-col gap-1 border-b py-3">
               <div className="flex items-center justify-between gap-2">
                 <span>
                   <span className="font-bold">{comment.nickname}</span>
@@ -161,7 +156,7 @@ export function Comments({ launchId }: { launchId: string }) {
             </li>
           ))}
         </ul>
-      </CardContent>
-    </Card>
+      </div>
+    </Section>
   );
 }
