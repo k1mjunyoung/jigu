@@ -54,7 +54,7 @@ export default function RootLayout({
         <div className="max-w-[768px] px-4 min-h-screen mx-auto bg-background">
           <header>
             <h1 className="my-6 text-3xl font-black">
-              <Link href={"/"}>t0</Link>
+              <Link href={"/"}>jigu</Link>
               <Badge variant="secondary" className="ml-2">
                 BETA
               </Badge>

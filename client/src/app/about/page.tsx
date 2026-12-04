@@ -9,9 +9,9 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <div className="flex flex-col gap-6 py-8 max-w-none text-sm leading-relaxed">
-      <h1 className="text-3xl font-black">About t0</h1>
+      <h1 className="text-3xl font-black">About jigu</h1>
       <p className="text-muted-foreground">
-        t0는 우주 발사 일정에 관심 있는 사람들을 위한 실시간 트래커입니다. SpaceX,
+        jigu는우주 발사 일정에 관심 있는 사람들을 위한 실시간 트래커입니다. SpaceX,
         NASA, 블루오리진 등 전 세계 주요 발사 기관의 정보를{" "}
         <a
           href="https://thespacedevs.com/"

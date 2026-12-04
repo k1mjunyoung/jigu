@@ -10,7 +10,7 @@ export default function PrivacyPolicyPage() {
     <div className="flex flex-col gap-6 py-8 text-sm leading-relaxed">
       <h1 className="text-3xl font-black">개인정보처리방침</h1>
       <p className="text-muted-foreground">
-        본 사이트(t0)는 서비스 운영을 위해 Google Analytics 및 Google AdSense를
+        본 사이트(jigu)는 서비스 운영을 위해 Google Analytics 및 Google AdSense를
         사용합니다. 이에 따라 쿠키 및 유사 기술이 사용될 수 있습니다.
       </p>
       <div className="flex flex-col gap-2">
