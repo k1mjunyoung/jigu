@@ -11,17 +11,9 @@ export default function AboutPage() {
     <div className="flex flex-col gap-6 py-8 max-w-none text-sm leading-relaxed">
       <h1 className="text-3xl font-black">About jigu</h1>
       <p className="text-muted-foreground">
-        jigu는우주 발사 일정에 관심 있는 사람들을 위한 실시간 트래커입니다. SpaceX,
-        NASA, 블루오리진 등 전 세계 주요 발사 기관의 정보를{" "}
-        <a
-          href="https://thespacedevs.com/"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="underline underline-offset-4"
-        >
-          The Space Devs API
-        </a>
-        를 통해 제공합니다.
+        jigu는 우주 발사 일정에 관심 있는 사람들을 위한 실시간 트래커입니다.
+        스페이스X, NASA, 블루 오리진 등 전 세계 주요 발사 기관의 일정을 한국
+        시간으로 보여줍니다.
       </p>
       <div className="flex flex-col gap-2">
         <h2 className="text-lg font-bold">만든 이</h2>
