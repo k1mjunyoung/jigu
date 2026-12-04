@@ -29,7 +29,8 @@ export async function getAllLaunches(): Promise<Launch[]> {
 
 export async function getLaunch(id: string): Promise<LaunchDetail | null> {
   const res = await request(`/api/launches/${encodeURIComponent(id)}`);
-  if (res.status === 404) return null;
+  // 400은 서버가 받아들이지 않는 id다. 없는 발사와 같다.
+  if (res.status === 404 || res.status === 400) return null;
   if (!res.ok) throw new Error(`launch request failed: ${res.status} ${id}`);
   return (await res.json()) as LaunchDetail;
 }
