@@ -2,7 +2,9 @@ This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-
 
 ## Getting Started
 
-The Next.js app lives in `client/`. First, run the development server:
+The Next.js app lives in `client/`. It reads launches from the server in `server/`, so start the server first (see [Server](#server)). Set `JIGU_API_URL` if the server is not on `http://localhost:8080`. `npm run build` also needs a running server.
+
+Then run the development server:
 
 ```bash
 cd client
@@ -46,5 +48,5 @@ cd server
 ./gradlew bootRun   # uses the database in server/.env
 ```
 
-Set `COLLECTOR_ENABLED=true` to collect launches from LL2 (15 requests per hour limit).
+Only the server calls LL2. Set `COLLECTOR_ENABLED=true` to collect launches from it (about 8 of the 15 requests allowed per hour).
 `GET /api/launches?type=upcoming|previous&size=20` and `GET /api/launches/{id}` serve the stored data.

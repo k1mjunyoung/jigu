@@ -1,5 +1,5 @@
 import { siteConfig } from "@/config/site";
-import { getLaunchById } from "@/lib/fetch-launches";
+import { getLaunch } from "@/lib/api";
 import { buildCalendar, calendarResponse } from "@/lib/ics";
 
 export async function GET(
@@ -7,7 +7,7 @@ export async function GET(
   { params }: { params: Promise<{ id: string }> },
 ) {
   const { id } = await params;
-  const launch = await getLaunchById(id);
+  const launch = await getLaunch(id);
   if (!launch) return new Response("Not found", { status: 404 });
 
   const body = buildCalendar([launch], {

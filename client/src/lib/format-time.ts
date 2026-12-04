@@ -18,19 +18,19 @@ const KST_OFFSET = 9 * 60 * 60 * 1000; // 한국은 서머타임이 없다.
 const DAY = 24 * 60 * 60 * 1000;
 const WEEKDAYS = ["일", "월", "화", "수", "목", "금", "토"];
 
-export function toPrecision(abbrev: string | undefined): Precision {
+export function toPrecision(abbrev: string | null | undefined): Precision {
   return PRECISION_BY_ABBREV[abbrev ?? ""] ?? "day";
 }
 
 // 달력에 넣을 수 있을 만큼 날짜가 정해졌는지.
-export function hasCalendarDate(abbrev: string | undefined): boolean {
+export function hasCalendarDate(abbrev: string | null | undefined): boolean {
   return ["time", "hour", "day"].includes(toPrecision(abbrev));
 }
 
 const pad = (n: number) => String(n).padStart(2, "0");
 const kst = (ms: number) => new Date(ms + KST_OFFSET); // getUTC*로 읽는다.
 
-export function formatLaunchTime(net: string, abbrev?: string): string {
+export function formatLaunchTime(net: string, abbrev?: string | null): string {
   const precision = toPrecision(abbrev);
   const utc = new Date(net);
 
@@ -49,7 +49,7 @@ export function formatLaunchTime(net: string, abbrev?: string): string {
 }
 
 // 한국 시간 0시부터 6시 전까지. 시각을 모르면 새벽이라고 말하지 않는다.
-export function isDawnInKorea(net: string, abbrev?: string): boolean {
+export function isDawnInKorea(net: string, abbrev?: string | null): boolean {
   const precision = toPrecision(abbrev);
   if (precision !== "time" && precision !== "hour") return false;
   return kst(new Date(net).getTime()).getUTCHours() < 6;
@@ -57,7 +57,7 @@ export function isDawnInKorea(net: string, abbrev?: string): boolean {
 
 export function formatRelative(
   net: string,
-  abbrev: string | undefined,
+  abbrev: string | null | undefined,
   now: number,
 ): string | null {
   const precision = toPrecision(abbrev);

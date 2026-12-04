@@ -1,4 +1,3 @@
-import { LaunchStatus } from "@/types/launch";
 import { Badge } from "./ui/badge";
 
 const statusVariantMap: Record<
@@ -12,10 +11,10 @@ const statusVariantMap: Record<
   "Launch Failure": "destructive",
 };
 
-export function StatusBadge({ status }: { status: LaunchStatus }) {
+export function StatusBadge({ name }: { name: string }) {
   return (
-    <Badge variant={statusVariantMap[status.name] ?? "default"}>
-      {status.name}
+    <Badge variant={statusVariantMap[name] ?? "default"}>
+      {name}
     </Badge>
   );
 }

@@ -1,4 +1,6 @@
-// LL2의 영어 이름을 한국어로 바꾼다. 표에 없으면 원문을 그대로 보여준다.
+// 영어 이름을 한국어로 바꾼다. 표에 없으면 원문을 그대로 보여준다.
+const UNKNOWN = "정보 없음";
+
 const AGENCIES: Record<string, string> = {
   SpaceX: "스페이스X",
   "China Aerospace Science and Technology Corporation": "중국항천과기집단(CASC)",
@@ -83,17 +85,19 @@ const LOCATIONS: Record<number, string> = {
   186: "에틀라크 우주항 (오만)",
 };
 
-export function koAgency(name: string): string {
+export function koAgency(name: string | null): string {
+  if (!name) return UNKNOWN;
   return AGENCIES[name] ?? name;
 }
 
-export function koRocket(name: string): string {
+export function koRocket(name: string | null): string {
+  if (!name) return UNKNOWN;
   const family = ROCKET_FAMILIES.find(
     ([en]) => name === en || name.startsWith(`${en} `) || name.startsWith(`${en}-`),
   );
   return family ? family[1] + name.slice(family[0].length) : name;
 }
 
-export function koLocation(location: { id: number; name: string }): string {
-  return LOCATIONS[location.id] ?? location.name;
+export function koLocation(id: number | null, name: string | null): string {
+  return (id === null ? undefined : LOCATIONS[id]) ?? name ?? UNKNOWN;
 }

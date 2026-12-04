@@ -32,8 +32,8 @@ export function foldLine(line: string): string {
 
 function toEvent(launch: Launch, siteUrl: string): string[] | null {
   // 월 이하 정밀도는 날짜가 정해지지 않아 달력에 넣지 않는다.
-  if (!hasCalendarDate(launch.net_precision?.abbrev)) return null;
-  const precision = toPrecision(launch.net_precision?.abbrev);
+  if (!hasCalendarDate(launch.netPrecision)) return null;
+  const precision = toPrecision(launch.netPrecision);
 
   const net = new Date(launch.net).getTime();
   const when =
@@ -45,10 +45,10 @@ function toEvent(launch: Launch, siteUrl: string): string[] | null {
       : [`DTSTART:${stamp(net)}`, `DTEND:${stamp(net + 3_600_000)}`];
 
   const url = `${siteUrl}/launch/${launch.id}`;
-  const summary = `🚀 ${koRocket(launch.rocket.configuration.name)} · ${launch.mission?.name ?? launch.name}`;
+  const summary = `🚀 ${koRocket(launch.rocketName)} · ${launch.missionName ?? launch.name}`;
   const description = [
-    koAgency(launch.launch_service_provider.name),
-    launch.status.name,
+    koAgency(launch.providerName),
+    launch.statusName,
     precision === "hour" ? "발사 시각은 시 단위까지만 정해졌습니다." : null,
     url,
   ]
@@ -58,10 +58,12 @@ function toEvent(launch: Launch, siteUrl: string): string[] | null {
   return [
     "BEGIN:VEVENT",
     `UID:${launch.id}@jigu.dev`,
-    `DTSTAMP:${stamp(new Date(launch.last_updated).getTime())}`,
+    `DTSTAMP:${stamp(new Date(launch.updatedAt ?? launch.syncedAt).getTime())}`,
     ...when,
     `SUMMARY:${escapeText(summary)}`,
-    `LOCATION:${escapeText(`${koLocation(launch.pad.location)} · ${launch.pad.name}`)}`,
+    `LOCATION:${escapeText(
+      [koLocation(launch.locationId, launch.locationName), launch.padName].filter(Boolean).join(" · "),
+    )}`,
     `DESCRIPTION:${escapeText(description)}`,
     `URL:${url}`,
     "END:VEVENT",

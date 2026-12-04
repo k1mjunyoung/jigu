@@ -8,7 +8,7 @@ export function CountdownTimer({
   precision,
 }: {
   net: string;
-  precision?: string;
+  precision?: string | null;
 }) {
   const now = useNow();
   if (now === null) return null;

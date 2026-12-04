@@ -6,13 +6,15 @@ const launch = (id, abbrev, net) => ({
   id,
   name: "Falcon 9 | A, B; C",
   net,
-  last_updated: "2026-12-01T00:00:00Z",
-  net_precision: { abbrev },
-  status: { name: "Go for Launch" },
-  rocket: { configuration: { name: "Falcon 9" } },
-  mission: { name: "A, B; C" },
-  launch_service_provider: { name: "SpaceX" },
-  pad: { name: "SLC-40", location: { id: 12, name: "Cape" } },
+  netPrecision: abbrev,
+  updatedAt: "2026-12-01T00:00:00Z",
+  statusName: "Go for Launch",
+  rocketName: "Falcon 9",
+  missionName: "A, B; C",
+  providerName: "SpaceX",
+  padName: "SLC-40",
+  locationId: 12,
+  locationName: "Cape",
 });
 const build = (list) => buildCalendar(list, { siteUrl: "https://jigu.dev", name: "일정" });
 

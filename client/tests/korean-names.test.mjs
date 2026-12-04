@@ -13,5 +13,7 @@ test("표에 없는 이름은 원문을 유지한다", () => {
   assert.equal(koRocket("Mir"), "Mir");
   assert.equal(koRocket("Vegas"), "Vegas");
   assert.equal(koAgency("Unknown Co"), "Unknown Co");
-  assert.equal(koLocation({ id: 99999, name: "Somewhere" }), "Somewhere");
+  assert.equal(koLocation(99999, "Somewhere"), "Somewhere");
+  assert.equal(koLocation(null, null), "정보 없음");
+  assert.equal(koRocket(null), "정보 없음");
 });

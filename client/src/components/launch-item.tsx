@@ -42,46 +42,48 @@ const AGENCY_LOGO: Record<number, string> = {
 export default function LaunchItem({
   id,
   name,
-  status,
+  statusId,
+  statusName,
   net,
-  rocket,
-  mission,
-  launch_service_provider,
-  image,
-  vid_urls,
-  webcast_live,
-  pad,
-  net_precision,
+  netPrecision,
+  providerId,
+  providerName,
+  providerAbbrev,
+  providerCountryCode,
+  rocketName,
+  padName,
+  locationId,
+  locationName,
+  missionName,
+  imageUrl,
+  webcastLive,
 }: Launch) {
   const [imageError, setImageError] = useState(false);
   const now = useNow();
 
-  const youtubeUrl = vid_urls?.find((v) => v.source === "youtube.com");
-  const isLive = webcast_live || youtubeUrl?.live === true;
-  const localLogo = AGENCY_LOGO[launch_service_provider.id];
+  const localLogo = providerId === null ? undefined : AGENCY_LOGO[providerId];
 
   const getFlagEmoji = (alpha2: string) =>
     [...alpha2.toUpperCase()]
       .map((c) => String.fromCodePoint(0x1f1e6 - 65 + c.charCodeAt(0)))
       .join("");
 
-  const showImage = image && !imageError;
+  const showImage = imageUrl && !imageError;
 
-  const precision = net_precision?.abbrev;
-  const relative = now === null ? null : formatRelative(net, precision, now);
+  const relative = now === null ? null : formatRelative(net, netPrecision, now);
   const countdown =
-    now !== null && toPrecision(precision) === "time"
+    now !== null && toPrecision(netPrecision) === "time"
       ? formatCountdown(new Date(net).getTime() - now)
       : null;
 
-  const hasResult = [3, 4, 7].includes(status.id);
+  const hasResult = [3, 4, 7].includes(statusId);
 
   return (
     <Card className="mx-auto w-full mt-8 pt-0">
       <div className="aspect-video w-full overflow-hidden bg-muted flex items-center justify-center">
         {showImage ? (
           <img
-            src={image.image_url}
+            src={imageUrl}
             alt={name}
             onError={() => setImageError(true)}
             className="w-full h-full object-cover brightness-60 dark:brightness-90"
@@ -94,31 +96,28 @@ export default function LaunchItem({
       </div>
       <CardHeader>
         <CardAction>
-          {isLive && <LiveBadge />}
-          {/* {!isLive && youtubeUrl && <Badge variant="default">LIVE</Badge>} */}
-          <StatusBadge status={status} />
+          {webcastLive && <LiveBadge />}
+          <StatusBadge name={statusName} />
         </CardAction>
 
-        <CardTitle>{koRocket(rocket.configuration.name)}</CardTitle>
+        <CardTitle>{koRocket(rocketName)}</CardTitle>
         <CardDescription className="text-current">
           <div className="flex items-center gap-2 mb-1">
             <Avatar className="h-6 w-6 dark:bg-white">
               <AvatarImage
                 className="object-contain p-0.5"
                 src={localLogo ?? ""}
-                alt={launch_service_provider.name}
+                alt={providerName ?? ""}
               />
               <AvatarFallback className="text-[9px]">
-                {launch_service_provider.abbrev}
+                {providerAbbrev}
               </AvatarFallback>
             </Avatar>
             <span className="text-current">
-              {koAgency(launch_service_provider.name)}
-              {launch_service_provider.country?.[0] && (
+              {koAgency(providerName)}
+              {providerCountryCode && (
                 <span className="ml-1">
-                  {getFlagEmoji(
-                    launch_service_provider.country[0].alpha_2_code,
-                  )}
+                  {getFlagEmoji(providerCountryCode)}
                 </span>
               )}
             </span>
@@ -126,15 +125,15 @@ export default function LaunchItem({
         </CardDescription>
       </CardHeader>
       <CardContent className="text-muted-foreground">
-        <div>{mission?.name}</div>
-        <div>{koLocation(pad.location)}</div>
-        <div className="text-xs">{pad.name}</div>
+        <div>{missionName}</div>
+        <div>{koLocation(locationId, locationName)}</div>
+        <div className="text-xs">{padName}</div>
       </CardContent>
       <CardFooter className="flex flex-col gap-2">
         <div className="flex flex-col items-center">
           <p className="text-muted-foreground">
-            {formatLaunchTime(net, precision)}
-            {isDawnInKorea(net, precision) && (
+            {formatLaunchTime(net, netPrecision)}
+            {isDawnInKorea(net, netPrecision) && (
               <Badge variant="secondary" className="ml-2">
                 새벽
               </Badge>

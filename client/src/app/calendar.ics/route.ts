@@ -1,8 +1,8 @@
 import { siteConfig } from "@/config/site";
-import { getAllLaunches } from "@/lib/fetch-launches";
+import { getAllLaunches } from "@/lib/api";
 import { buildCalendar, calendarResponse } from "@/lib/ics";
 
-export const revalidate = 300;
+export const revalidate = 60;
 
 // 지난 하루부터의 발사를 담는 구독용 캘린더.
 export async function GET() {

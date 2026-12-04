@@ -1,19 +1,12 @@
 import LaunchItem from "@/components/launch-item";
 import { siteConfig } from "@/config/site";
-import { getAllLaunches } from "@/lib/fetch-launches";
+import { getPreviousLaunches, getUpcomingLaunches } from "@/lib/api";
 
 export default async function Home() {
-  const launches = await getAllLaunches();
-  const COMPLETED_STATUS_IDS = new Set([3, 4, 7]);
-
-  const upcomingLaunches = launches
-    .filter((launch) => !COMPLETED_STATUS_IDS.has(launch.status.id))
-    .sort((a, b) => a.net.localeCompare(b.net))
-    .slice(0, 5);
-
-  const previousLaunches = launches
-    .filter((launch) => COMPLETED_STATUS_IDS.has(launch.status.id))
-    .slice(0, 10);
+  const [upcomingLaunches, previousLaunches] = await Promise.all([
+    getUpcomingLaunches(5),
+    getPreviousLaunches(10),
+  ]);
 
   return (
     <div className="flex flex-col gap-32 mt-8">

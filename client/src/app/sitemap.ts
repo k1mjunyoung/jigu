@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { getAllLaunches } from "@/lib/fetch-launches";
+import { getAllLaunches } from "@/lib/api";
 import { siteConfig } from "@/config/site";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
