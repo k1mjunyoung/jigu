@@ -35,3 +35,16 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+## Server
+
+The Spring Boot server lives in `server/` (Java 21). Copy `server/.env.example` to `server/.env` first.
+
+```bash
+cd server
+./gradlew test      # uses an in-memory database
+./gradlew bootRun   # uses the database in server/.env
+```
+
+Set `COLLECTOR_ENABLED=true` to collect launches from LL2 (15 requests per hour limit).
+`GET /api/launches?type=upcoming|previous&size=20` and `GET /api/launches/{id}` serve the stored data.

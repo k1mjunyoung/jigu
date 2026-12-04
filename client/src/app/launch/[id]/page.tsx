@@ -13,6 +13,7 @@ import {
 } from "@/lib/format-time";
 import { Button } from "@/components/ui/button";
 import fetchLaunch from "@/lib/fetch-launch";
+import { detailRevalidate } from "@/lib/detail-policy";
 import { youtubeId } from "@/lib/videos";
 import { notFound } from "next/navigation";
 import { koAgency, koLocation, koRocket } from "@/lib/korean-names";
@@ -68,7 +69,8 @@ export default async function Page({
   if (!listed) notFound();
 
   // 시각과 상태는 5분마다 갱신되는 목록 값을 쓰고, 상세에만 있는 값을 더한다.
-  const detail = await fetchLaunch(id);
+  const cacheSeconds = detailRevalidate(listed.net, Date.now());
+  const detail = cacheSeconds ? await fetchLaunch(id, cacheSeconds) : null;
   const launch = {
     ...listed,
     vid_urls: detail?.vid_urls ?? [],

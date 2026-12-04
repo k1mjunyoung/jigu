@@ -19,7 +19,8 @@ export const getAllLaunches = unstable_cache(
     return data.results;
   },
   ["all-launches"],
-  { revalidate: 60 * 5 },
+  // 시간당 15회 제한 중 목록에 6회만 쓴다.
+  { revalidate: 60 * 10 },
 );
 
 export async function getLaunchById(id: string): Promise<Launch | undefined> {
