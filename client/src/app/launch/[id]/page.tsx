@@ -7,7 +7,6 @@ import { getLaunch } from "@/lib/api";
 import type { Metadata } from "next";
 import {
   formatLaunchTime,
-  formatTimelineOffset,
   hasCalendarDate,
   isDawnInKorea,
 } from "@/lib/format-time";
@@ -15,6 +14,9 @@ import { Button } from "@/components/ui/button";
 import { youtubeId } from "@/lib/videos";
 import { notFound } from "next/navigation";
 import { Comments } from "@/components/comments";
+import { ExpandableText } from "@/components/expandable-text";
+import { LaunchPhoto } from "@/components/launch-photo";
+import { LaunchTimeline } from "@/components/launch-timeline";
 import { koAgency, koLocation, koRocket } from "@/lib/korean-names";
 
 export const revalidate = 60;
@@ -102,25 +104,7 @@ export default async function Page({
 
   return (
     <div className="flex flex-col gap-4">
-      {/* Hero */}
-      <div
-        className="aspect-video w-full overflow-hidden bg-muted flex items-center justify-center"
-        style={{
-          backgroundImage: imageUrl ? `url('${imageUrl}')` : "none",
-        }}
-      >
-        {imageUrl ? (
-          <img
-            src={imageUrl}
-            alt={name}
-            className="w-full h-full object-cover brightness-60 dark:brightness-90"
-          />
-        ) : (
-          <span className="text-muted-foreground text-sm font-medium">
-            NO IMAGE
-          </span>
-        )}
-      </div>
+      <LaunchPhoto url={imageUrl} name={name} />
 
       {/* 타이틀 */}
       <div className="flex flex-col gap-2">
@@ -224,11 +208,8 @@ export default async function Page({
             {missionOrbit && <Badge variant="outline">{missionOrbit}</Badge>}
           </CardHeader>
           {missionDescription && (
-            <CardContent
-              className="text-sm text-muted-foreground
-  leading-relaxed whitespace-pre-line"
-            >
-              {missionDescription}
+            <CardContent className="text-sm text-muted-foreground">
+              <ExpandableText text={missionDescription} />
             </CardContent>
           )}
         </Card>
@@ -251,7 +232,7 @@ export default async function Page({
                 <span className="text-muted-foreground min-w-[60px] shrink-0">
                   {link.kind}
                 </span>
-                <span className="break-all">
+                <span className="min-w-0 break-words">
                   {link.label}
                   <span className="text-muted-foreground ml-2">{link.by}</span>
                 </span>
@@ -261,25 +242,7 @@ export default async function Page({
         </Card>
       )}
 
-      {timeline.length > 0 && (
-        <Card>
-          <CardHeader className="pb-2">
-            <CardTitle className="text-base">타임라인</CardTitle>
-          </CardHeader>
-          <CardContent className="flex flex-col gap-2 text-sm">
-            {timeline.map((event, i) => (
-              <div key={i} className="flex justify-between">
-                <span className="text-muted-foreground">
-                  {event.label}
-                </span>
-                <span className="tabular-nums">
-                  {formatTimelineOffset(event.relativeTime)}
-                </span>
-              </div>
-            ))}
-          </CardContent>
-        </Card>
-      )}
+      {timeline.length > 0 && <LaunchTimeline events={timeline} open={isLive} />}
 
       <Comments launchId={id} />
     </div>
