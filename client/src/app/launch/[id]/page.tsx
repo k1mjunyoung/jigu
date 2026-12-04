@@ -3,7 +3,7 @@ import { LiveBadge } from "@/components/live-bade";
 import { StatusBadge } from "@/components/status-badge";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { getAllLaunches, getLaunchById } from "@/lib/fetch-launches";
+import { getLaunchById } from "@/lib/fetch-launches";
 import type { Metadata } from "next";
 import {
   formatLaunchTime,
