@@ -8,8 +8,10 @@ import type { Metadata } from "next";
 import {
   formatLaunchTime,
   formatTimelineOffset,
+  hasCalendarDate,
   isDawnInKorea,
 } from "@/lib/format-time";
+import { Button } from "@/components/ui/button";
 import fetchLaunch from "@/lib/fetch-launch";
 import { youtubeId } from "@/lib/videos";
 import { notFound } from "next/navigation";
@@ -145,6 +147,13 @@ export default async function Page({
       </div>
 
       {!COMPLETED_STATUS_IDS.has(status.id) && <CountdownTimer net={net} precision={precision} />}
+
+      {!COMPLETED_STATUS_IDS.has(status.id) &&
+        hasCalendarDate(precision) && (
+          <Button asChild variant="outline">
+            <a href={`/launch/${id}/calendar.ics`}>캘린더에 추가 (ICS)</a>
+          </Button>
+        )}
 
       {/* 발사 정보 */}
       <Card>

@@ -1,4 +1,5 @@
 import LaunchItem from "@/components/launch-item";
+import { siteConfig } from "@/config/site";
 import { getAllLaunches } from "@/lib/fetch-launches";
 
 export default async function Home() {
@@ -30,6 +31,17 @@ export default async function Home() {
           </span>
           UPCOMING LAUNCHES
         </h1>
+        <p className="mt-2 text-sm text-muted-foreground">
+          <a
+            href={`${siteConfig.url.replace(/^https?:/, "webcal:")}/calendar.ics`}
+            className="underline underline-offset-4"
+          >
+            캘린더 구독
+          </a>
+          <a href="/calendar.ics" className="underline underline-offset-4 ml-3">
+            ICS 내려받기
+          </a>
+        </p>
         <div>
           {upcomingLaunches.map((launch) => (
             <LaunchItem key={launch.id} {...launch} />

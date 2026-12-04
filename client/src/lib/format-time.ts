@@ -22,6 +22,11 @@ export function toPrecision(abbrev: string | undefined): Precision {
   return PRECISION_BY_ABBREV[abbrev ?? ""] ?? "day";
 }
 
+// 달력에 넣을 수 있을 만큼 날짜가 정해졌는지.
+export function hasCalendarDate(abbrev: string | undefined): boolean {
+  return ["time", "hour", "day"].includes(toPrecision(abbrev));
+}
+
 const pad = (n: number) => String(n).padStart(2, "0");
 const kst = (ms: number) => new Date(ms + KST_OFFSET); // getUTC*로 읽는다.
 
