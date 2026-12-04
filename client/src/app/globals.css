@@ -10,10 +10,13 @@ body {
   padding: 0px;
 }
 
-a {
-  color: var(--foreground);
-  text-decoration: none;
-  cursor: pointer;
+/* 레이어 밖에 두면 Tailwind의 글자색 클래스보다 우선하므로 base에 둔다. */
+@layer base {
+  a {
+    color: var(--foreground);
+    text-decoration: none;
+    cursor: pointer;
+  }
 }
 
 @theme inline {
