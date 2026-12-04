@@ -1,7 +1,8 @@
 import { Launch } from "@/types/launch";
+import { LL2_API_URL } from "@/lib/ll2";
 
 export default async function fetchLaunch(id: string): Promise<Launch | null> {
-  const url = `https://lldev.thespacedevs.com/2.3.0/launches/${id}/?format=json&mode=detailed`;
+  const url = `${LL2_API_URL}/launches/${id}/?format=json&mode=detailed`;
 
   try {
     console.log("fetchLaunch");
