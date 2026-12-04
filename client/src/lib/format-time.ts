@@ -91,3 +91,16 @@ export function formatCountdown(ms: number): string {
     .join(":");
   return `T${sign}${hms}`;
 }
+
+// ISO 8601 duration("-PT38M")을 "T-00:38:00" 형태로 바꾼다. 모르는 형식은 원문.
+export function formatTimelineOffset(duration: string): string {
+  const m = duration.match(
+    /^(-)?P(?:(\d+)D)?(?:T(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)(?:\.\d+)?S)?)?$/,
+  );
+  if (!m) return duration;
+  const [, minus, d = "0", h = "0", min = "0", s = "0"] = m;
+  const hms = [Number(d) * 24 + Number(h), Number(min), Number(s)]
+    .map(pad)
+    .join(":");
+  return `T${minus ? "-" : "+"}${hms}`;
+}
