@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { FormEvent, useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Button } from "./ui/button";
 import { Input } from "./ui/input";
@@ -17,38 +17,25 @@ export default function Searchbar() {
     setSearch(q || "");
   }, [q]);
 
-  const onChangeSearch = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setSearch(e.target.value);
-  };
-
-  const onSubmit = () => {
-    if (!search || q === search) return;
-    router.push(`/search?q=${search}`);
-  };
-
-  const onKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === "Enter") {
-      onSubmit();
-    }
+  // form으로 보내야 한글을 조합하는 중의 Enter가 두 번 처리되지 않는다.
+  const onSubmit = (e: FormEvent) => {
+    e.preventDefault();
+    const term = search.trim();
+    if (!term || term === q) return;
+    router.push(`/search?q=${encodeURIComponent(term)}`);
   };
 
   return (
-    <div className="flex w-full items-center space-x-2">
+    <form role="search" onSubmit={onSubmit} className="flex w-full items-center space-x-2">
       <Input
         value={search}
-        onChange={onChangeSearch}
-        onKeyDown={onKeyDown}
+        onChange={(e) => setSearch(e.target.value)}
         placeholder="발사체, 기관, 임무 검색"
         aria-label="발사 검색"
       />
-      <Button
-        variant="outline"
-        onClick={onSubmit}
-        aria-label="검색"
-        className="cursor-pointer w-20"
-      >
+      <Button type="submit" variant="outline" aria-label="검색" className="cursor-pointer w-20">
         <MagnifyingGlassIcon />
       </Button>
-    </div>
+    </form>
   );
 }

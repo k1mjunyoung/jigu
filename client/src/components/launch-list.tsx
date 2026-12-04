@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { formatClock, formatDay, formatLaunchTime, formatRelative, isDawnInKorea } from "@/lib/format-time";
-import { koLocation, koRocket } from "@/lib/korean-names";
+import { koAgency, koLocation, koRocket } from "@/lib/korean-names";
 import { groupByDay, rowStatusLabel } from "@/lib/launch-view";
 import { useLaunchImage } from "@/lib/use-launch-image";
 import { useNow } from "@/lib/use-now";
@@ -12,7 +12,15 @@ import type { Launch } from "@/types/launch";
 import { LiveBadge } from "./live-bade";
 import { Badge } from "./ui/badge";
 
-export function LaunchList({ launches, emptyText }: { launches: Launch[]; emptyText: string }) {
+export function LaunchList({
+  launches,
+  emptyText,
+  showAgency = false,
+}: {
+  launches: Launch[];
+  emptyText?: string;
+  showAgency?: boolean;
+}) {
   const now = useNow(60_000);
   if (launches.length === 0) return <p className="py-8 text-sm text-muted-foreground">{emptyText}</p>;
 
@@ -24,14 +32,24 @@ export function LaunchList({ launches, emptyText }: { launches: Launch[]; emptyT
       </h3>
       <ul>
         {list.map((launch) => (
-          <LaunchRow key={launch.id} launch={launch} dated={day !== null} now={now} />
+          <LaunchRow key={launch.id} launch={launch} dated={day !== null} showAgency={showAgency} now={now} />
         ))}
       </ul>
     </section>
   ));
 }
 
-function LaunchRow({ launch, dated, now }: { launch: Launch; dated: boolean; now: number | null }) {
+function LaunchRow({
+  launch,
+  dated,
+  showAgency,
+  now,
+}: {
+  launch: Launch;
+  dated: boolean;
+  showAgency: boolean;
+  now: number | null;
+}) {
   const image = useLaunchImage(launch.imageUrl, { originalOnFailure: false });
   const { net, netPrecision, statusId } = launch;
 
@@ -52,7 +70,11 @@ function LaunchRow({ launch, dated, now }: { launch: Launch; dated: boolean; now
             <span className="text-xs text-muted-foreground">{launch.missionName ?? launch.name}</span>
           </span>
           {!dated && <span className="block text-xs text-muted-foreground">{formatLaunchTime(net, netPrecision)}</span>}
-          <span className="block text-xs text-muted-foreground">{koLocation(launch.locationId, launch.locationName)}</span>
+          <span className="block text-xs text-muted-foreground">
+            {[showAgency && launch.providerName && koAgency(launch.providerName), koLocation(launch.locationId, launch.locationName)]
+              .filter(Boolean)
+              .join(", ")}
+          </span>
         </span>
         <span className="flex flex-col items-end gap-1 text-xs text-muted-foreground">
           {isDawnInKorea(net, netPrecision) && <Badge variant="outline">새벽</Badge>}
