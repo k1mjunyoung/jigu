@@ -1,54 +1,45 @@
-import LaunchItem from "@/components/launch-item";
+import { LaunchList } from "@/components/launch-list";
+import { NextLaunch } from "@/components/next-launch";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { siteConfig } from "@/config/site";
 import { getPreviousLaunches, getUpcomingLaunches } from "@/lib/api";
 
+const TAB = "flex-none px-4 text-sm";
+// 숨긴 탭도 HTML에 남겨 검색 엔진이 두 목록의 링크를 모두 읽게 한다.
+const PANEL = "data-[state=inactive]:hidden";
+
 export default async function Home() {
   const [upcomingLaunches, previousLaunches] = await Promise.all([
-    getUpcomingLaunches(5),
-    getPreviousLaunches(10),
+    getUpcomingLaunches(25),
+    getPreviousLaunches(12),
   ]);
 
   return (
-    <div className="flex flex-col gap-32 mt-8">
-      <section>
-        <h1 className="text-3xl font-black mb-0 flex items-center">
-          <span className="relative flex h-4 w-4 mr-1">
-            <span
-              className="animate-ping absolute inline-flex h-full
-  w-full rounded-full bg-green-500 opacity-75"
-            />
-            <span
-              className="relative inline-flex h-4 w-4 rounded-full
-   bg-green-500"
-            />
-          </span>
-          UPCOMING LAUNCHES
-        </h1>
-        <p className="mt-2 text-sm text-muted-foreground">
-          <a
-            href={`${siteConfig.url.replace(/^https?:/, "webcal:")}/calendar.ics`}
-            className="underline underline-offset-4"
-          >
-            캘린더 구독
-          </a>
-          <a href="/calendar.ics" className="underline underline-offset-4 ml-3">
-            ICS 내려받기
-          </a>
-        </p>
-        <div>
-          {upcomingLaunches.map((launch) => (
-            <LaunchItem key={launch.id} {...launch} />
-          ))}
-        </div>
-      </section>
-      <section>
-        <h1 className="text-3xl font-black mb-0">COMPLETED LAUNCHES</h1>
-        <div>
-          {previousLaunches.map((launch) => (
-            <LaunchItem key={launch.id} {...launch} />
-          ))}
-        </div>
-      </section>
+    <div className="mt-4 flex flex-col gap-6">
+      <NextLaunch launches={upcomingLaunches} />
+      <Tabs defaultValue="upcoming">
+        <TabsList variant="line" className="w-full justify-start border-b pb-1">
+          <TabsTrigger value="upcoming" className={TAB}>예정</TabsTrigger>
+          <TabsTrigger value="previous" className={TAB}>지난 발사</TabsTrigger>
+        </TabsList>
+        <TabsContent value="upcoming" forceMount className={PANEL}>
+          <p className="mt-2 flex justify-end gap-3 text-xs text-muted-foreground">
+            <a
+              href={`${siteConfig.url.replace(/^https?:/, "webcal:")}/calendar.ics`}
+              className="text-muted-foreground underline underline-offset-4"
+            >
+              캘린더 구독
+            </a>
+            <a href="/calendar.ics" className="text-muted-foreground underline underline-offset-4">
+              ICS 내려받기
+            </a>
+          </p>
+          <LaunchList launches={upcomingLaunches} emptyText="예정된 발사가 없습니다." />
+        </TabsContent>
+        <TabsContent value="previous" forceMount className={PANEL}>
+          <LaunchList launches={previousLaunches} emptyText="지난 발사 기록이 없습니다." />
+        </TabsContent>
+      </Tabs>
     </div>
   );
 }

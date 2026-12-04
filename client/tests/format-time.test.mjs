@@ -38,5 +38,6 @@ test("상대 시간", () => {
 
 test("카운트다운", () => {
   assert.equal(formatCountdown(3_723_000), "T-01:02:03");
-  assert.equal(formatCountdown(-2 * 86_400_000), "D+2");
+  assert.equal(formatCountdown(-2 * 86_400_000), "T+2일 00:00:00");
+  assert.equal(formatCountdown(86_400_000 + 3_723_000), "T-1일 01:02:03");
 });

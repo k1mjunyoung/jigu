@@ -48,6 +48,25 @@ export function formatLaunchTime(net: string, abbrev?: string | null): string {
   return `${date} ${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())} KST`;
 }
 
+// 발사 시각의 한국 날짜 "2026-12-05".
+export function kstDay(net: string): string {
+  return kst(Date.parse(net)).toISOString().slice(0, 10);
+}
+
+export function formatDay(day: string): string {
+  const d = new Date(`${day}T00:00:00Z`);
+  return `${d.getUTCFullYear()}년 ${d.getUTCMonth() + 1}월 ${d.getUTCDate()}일 (${WEEKDAYS[d.getUTCDay()]})`;
+}
+
+// 날짜별 목록의 시각 칸. 날짜가 정해지지 않았으면 비운다.
+export function formatClock(net: string, abbrev?: string | null): string {
+  const precision = toPrecision(abbrev);
+  const d = kst(Date.parse(net));
+  if (precision === "time") return `${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())}`;
+  if (precision === "hour") return `${pad(d.getUTCHours())}시경`;
+  return precision === "day" ? "미정" : "";
+}
+
 // 한국 시간 0시부터 6시 전까지. 시각을 모르면 새벽이라고 말하지 않는다.
 export function isDawnInKorea(net: string, abbrev?: string | null): boolean {
   const precision = toPrecision(abbrev);
@@ -86,15 +105,18 @@ export function formatRelative(
   return days > 0 ? `${days}일 뒤` : `${-days}일 전`;
 }
 
-export function formatCountdown(ms: number): string {
+// 남거나 지난 시간. 하루가 넘으면 일 수를 앞에 붙인다.
+export function formatDuration(ms: number): string {
   const s = Math.floor(Math.abs(ms) / 1000);
   const days = Math.floor(s / 86400);
-  const sign = ms >= 0 ? "-" : "+";
-  if (days > 0) return `D${sign}${days}`;
-  const hms = [Math.floor(s / 3600), Math.floor((s % 3600) / 60), s % 60]
+  const hms = [Math.floor((s % 86400) / 3600), Math.floor((s % 3600) / 60), s % 60]
     .map(pad)
     .join(":");
-  return `T${sign}${hms}`;
+  return days > 0 ? `${days}일 ${hms}` : hms;
+}
+
+export function formatCountdown(ms: number): string {
+  return `T${ms >= 0 ? "-" : "+"}${formatDuration(ms)}`;
 }
 
 // ISO 8601 duration("-PT38M")을 "T-00:38:00" 형태로 바꾼다. 모르는 형식은 원문.

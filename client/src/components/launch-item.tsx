@@ -97,7 +97,7 @@ export default function LaunchItem({
       <CardHeader>
         <CardAction>
           {webcastLive && <LiveBadge />}
-          <StatusBadge name={statusName} />
+          <StatusBadge id={statusId} name={statusName} />
         </CardAction>
 
         <CardTitle>{koRocket(rocketName)}</CardTitle>

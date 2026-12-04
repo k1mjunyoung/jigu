@@ -131,7 +131,7 @@ export default async function Page({
 
         <div className="flex gap-1">
           {isLive && <LiveBadge />}
-          <StatusBadge name={statusName} />
+          <StatusBadge id={statusId} name={statusName} />
         </div>
       </div>
 

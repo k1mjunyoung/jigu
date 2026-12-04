@@ -25,7 +25,7 @@ export function CountdownTimer({
       <p className="text-xs text-muted-foreground mb-1">
         {diff >= 0 ? "발사까지" : "발사 후"}
       </p>
-      <p className="text-4xl font-black tabular-nums tracking-widest">
+      <p className="font-mono text-3xl font-black tabular-nums sm:text-4xl">
         {exact ? formatCountdown(diff) : relative}
       </p>
       {exact && <p className="text-sm text-muted-foreground mt-1">{relative}</p>}

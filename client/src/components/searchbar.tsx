@@ -38,11 +38,13 @@ export default function Searchbar() {
         value={search}
         onChange={onChangeSearch}
         onKeyDown={onKeyDown}
-        placeholder="SpaceX, Falcon 9, Starlink Group 17-29..."
+        placeholder="발사체, 기관, 임무 검색"
+        aria-label="발사 검색"
       />
       <Button
         variant="outline"
         onClick={onSubmit}
+        aria-label="검색"
         className="cursor-pointer w-20"
       >
         <MagnifyingGlassIcon />
