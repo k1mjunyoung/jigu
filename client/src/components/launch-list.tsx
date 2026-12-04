@@ -9,6 +9,7 @@ import { useLaunchImage } from "@/lib/use-launch-image";
 import { useNow } from "@/lib/use-now";
 import { cn } from "@/lib/utils";
 import type { Launch } from "@/types/launch";
+import { AgencyLogo } from "./agency-logo";
 import { LiveBadge } from "./live-bade";
 import { Badge } from "./ui/badge";
 
@@ -66,6 +67,7 @@ function LaunchRow({
         </span>
         <span className="min-w-0">
           <span className="block break-words">
+            <AgencyLogo launch={launch} decorative={showAgency} className="-mt-[3px] mr-1.5 inline-flex align-middle" />
             <span className="text-base font-bold">{koRocket(launch.rocketName)}</span>{" "}
             <span className="text-xs text-muted-foreground">{launch.missionName ?? launch.name}</span>
           </span>
