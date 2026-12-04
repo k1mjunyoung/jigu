@@ -21,6 +21,7 @@ import {
   toPrecision,
 } from "@/lib/format-time";
 import { useNow } from "@/lib/use-now";
+import { koAgency, koLocation, koRocket } from "@/lib/korean-names";
 import { Badge } from "./ui/badge";
 import { StatusBadge } from "./status-badge";
 import { LiveBadge } from "./live-bade";
@@ -98,7 +99,7 @@ export default function LaunchItem({
           <StatusBadge status={status} />
         </CardAction>
 
-        <CardTitle>{rocket.configuration.name}</CardTitle>
+        <CardTitle>{koRocket(rocket.configuration.name)}</CardTitle>
         <CardDescription className="text-current">
           <div className="flex items-center gap-2 mb-1">
             <Avatar className="h-6 w-6 dark:bg-white">
@@ -112,7 +113,7 @@ export default function LaunchItem({
               </AvatarFallback>
             </Avatar>
             <span className="text-current">
-              {launch_service_provider.name}
+              {koAgency(launch_service_provider.name)}
               {launch_service_provider.country?.[0] && (
                 <span className="ml-1">
                   {getFlagEmoji(
@@ -126,7 +127,8 @@ export default function LaunchItem({
       </CardHeader>
       <CardContent className="text-muted-foreground">
         <div>{mission?.name}</div>
-        <div>{pad.name}</div>
+        <div>{koLocation(pad.location)}</div>
+        <div className="text-xs">{pad.name}</div>
       </CardContent>
       <CardFooter className="flex flex-col gap-2">
         <div className="flex flex-col items-center">

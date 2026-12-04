@@ -6,6 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { getAllLaunches, getLaunchById } from "@/lib/fetch-launches";
 import type { Metadata } from "next";
 import { formatLaunchTime, isDawnInKorea } from "@/lib/format-time";
+import { koAgency, koLocation, koRocket } from "@/lib/korean-names";
 
 export const revalidate = 300;
 
@@ -23,7 +24,7 @@ export async function generateMetadata({
 
   const description =
     launch.mission?.description?.slice(0, 160) ??
-    `${launch.rocket.configuration.name} 발사 — ${launch.launch_service_provider.name}`;
+    `${koRocket(launch.rocket.configuration.name)} 발사 — ${koAgency(launch.launch_service_provider.name)}`;
 
   return {
     title: launch.name,
@@ -103,7 +104,9 @@ export default async function Page({
 
       {/* 타이틀 */}
       <div className="flex flex-col gap-2">
-        <h1 className="text-4xl font-black">{rocket.configuration.name}</h1>
+        <h1 className="text-4xl font-black">
+          {koRocket(rocket.configuration.name)}
+        </h1>
         <div>{mission?.name}</div>
 
         <div className="flex gap-1">
@@ -140,7 +143,15 @@ export default async function Page({
             >
               로켓
             </span>
-            <span>{rocket.configuration.name}</span>
+            <span>
+              {koRocket(rocket.configuration.name)}
+              {koRocket(rocket.configuration.name) !==
+                rocket.configuration.name && (
+                <span className="text-muted-foreground ml-2">
+                  {rocket.configuration.name}
+                </span>
+              )}
+            </span>
           </div>
           <div className="flex gap-3">
             <span
@@ -149,7 +160,7 @@ export default async function Page({
             >
               기관
             </span>
-            <span>{launch_service_provider.name}</span>
+            <span>{koAgency(launch_service_provider.name)}</span>
           </div>
           <div className="flex gap-3">
             <span
@@ -159,7 +170,7 @@ export default async function Page({
               발사장
             </span>
             <span>
-              {pad.name} · {pad.location.name}
+              {koLocation(pad.location)} · {pad.name}
             </span>
           </div>
         </CardContent>
