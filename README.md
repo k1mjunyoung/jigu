@@ -50,3 +50,6 @@ cd server
 
 Only the server calls LL2. Set `COLLECTOR_ENABLED=true` to collect launches from it (about 8 of the 15 requests allowed per hour).
 `GET /api/launches?type=upcoming|previous&size=20` and `GET /api/launches/{id}` serve the stored data.
+
+Users sign up with email and password (`POST /api/auth/signup`, `login`, `logout`, `GET /api/auth/me`). Authenticated requests send `Authorization: Bearer <token>`. The client keeps the token in an `httpOnly` cookie.
+Comments are read at `GET /api/launches/{id}/comments`, written with `POST` on the same path, and removed by their author with `DELETE /api/comments/{id}`.
