@@ -1,7 +1,7 @@
 import type { Launch, LaunchDetail } from "@/types/launch";
 
 // 발사 데이터는 우리 서버에서만 읽는다. LL2는 서버가 호출한다.
-const API_URL = process.env.JIGU_API_URL ?? "http://localhost:8080";
+export const API_URL = process.env.JIGU_API_URL ?? "http://localhost:8080";
 
 const request = (path: string) =>
   fetch(`${API_URL}${path}`, { next: { revalidate: 60 } });

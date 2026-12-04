@@ -1,3 +1,5 @@
+import { AuthNav } from "@/components/auth-nav";
+import { SessionProvider } from "@/components/session-provider";
 import "./globals.css";
 import Link from "next/link";
 import { JetBrains_Mono } from "next/font/google";
@@ -51,22 +53,25 @@ export default function RootLayout({
   return (
     <html lang="ko" className={cn("dark", "font-mono", jetbrainsMono.variable)}>
       <body>
-        <div className="max-w-[768px] px-4 min-h-screen mx-auto bg-background">
-          <header>
-            <h1 className="my-6 text-3xl font-black">
-              <Link href={"/"}>jigu</Link>
-              <Badge variant="secondary" className="ml-2">
-                BETA
-              </Badge>
-            </h1>
-          </header>
-          <main>{children}</main>
-          <footer className="py-24 flex flex-wrap gap-4 text-sm text-muted-foreground">
-            <span>©2026 JIGU.DEV</span>
-            <Link href="/about">About</Link>
-            <Link href="/privacy-policy">개인정보처리방침</Link>
-          </footer>
-        </div>
+        <SessionProvider>
+          <div className="max-w-[768px] px-4 min-h-screen mx-auto bg-background">
+            <header className="flex items-center justify-between">
+              <h1 className="my-6 text-3xl font-black">
+                <Link href={"/"}>jigu</Link>
+                <Badge variant="secondary" className="ml-2">
+                  BETA
+                </Badge>
+              </h1>
+              <AuthNav />
+            </header>
+            <main>{children}</main>
+            <footer className="py-24 flex flex-wrap gap-4 text-sm text-muted-foreground">
+              <span>©2026 JIGU.DEV</span>
+              <Link href="/about">About</Link>
+              <Link href="/privacy-policy">개인정보처리방침</Link>
+            </footer>
+          </div>
+        </SessionProvider>
       </body>
       <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS_ID!} />
     </html>

@@ -16,9 +16,29 @@ export default function PrivacyPolicyPage() {
       <div className="flex flex-col gap-2">
         <h2 className="text-lg font-bold">수집하는 정보</h2>
         <p className="text-muted-foreground">
-          본 사이트는 사용자의 개인정보를 직접 수집하지 않습니다. 다만 Google
-          AdSense를 통한 광고 게재 시 Google이 쿠키를 통해 광고 맞춤화를 위한
-          데이터를 수집할 수 있습니다.
+          회원가입 시 이메일, 닉네임, 비밀번호를 수집합니다. 비밀번호는 원문이
+          아닌 해시값으로 저장합니다. 회원이 작성한 댓글과 작성 시각도 저장하며,
+          닉네임과 댓글은 모든 방문자에게 공개됩니다. 가입하지 않아도 발사
+          일정과 댓글을 볼 수 있습니다.
+        </p>
+        <p className="text-muted-foreground">
+          Google AdSense를 통한 광고 게재 시 Google이 쿠키를 통해 광고 맞춤화를
+          위한 데이터를 수집할 수 있습니다.
+        </p>
+      </div>
+      <div className="flex flex-col gap-2">
+        <h2 className="text-lg font-bold">이용 목적과 보관 기간</h2>
+        <p className="text-muted-foreground">
+          수집한 정보는 로그인과 댓글 기능에만 사용합니다. 계정과 댓글은 삭제를
+          요청할 때까지 보관합니다. 계정 삭제는 아래 문의 이메일로 요청할 수
+          있습니다.
+        </p>
+      </div>
+      <div className="flex flex-col gap-2">
+        <h2 className="text-lg font-bold">로그인 쿠키</h2>
+        <p className="text-muted-foreground">
+          로그인 상태를 유지하기 위해 쿠키를 사용합니다. 이 쿠키는 최대 30일간
+          유지되며 로그아웃하면 삭제됩니다.
         </p>
       </div>
       <div className="flex flex-col gap-2">
@@ -54,7 +74,7 @@ export default function PrivacyPolicyPage() {
         </p>
       </div>
       <p className="text-muted-foreground/60 text-xs">
-        최종 수정일: 2026년 5월 6일
+        최종 수정일: 2026년 12월 5일
       </p>
     </div>
   );

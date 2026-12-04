@@ -14,6 +14,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { youtubeId } from "@/lib/videos";
 import { notFound } from "next/navigation";
+import { Comments } from "@/components/comments";
 import { koAgency, koLocation, koRocket } from "@/lib/korean-names";
 
 export const revalidate = 60;
@@ -279,6 +280,8 @@ export default async function Page({
           </CardContent>
         </Card>
       )}
+
+      <Comments launchId={id} />
     </div>
   );
 }
