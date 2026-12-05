@@ -34,9 +34,7 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 
 ## Deploy on Vercel
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Set the project's Root Directory to `client` and set `JIGU_API_URL` to the address of the deployed server. The build calls the server, so deploy the server first.
 
 ## Server
 
@@ -58,6 +56,16 @@ SPRING_PROFILES_ACTIVE=dev ./gradlew bootRun
 ```
 
 In IntelliJ, set "Active profiles" in the run configuration instead.
+
+To deploy, the host needs a Docker network named `jigu-net` that the database and the reverse proxy are on, and a `server/.env` with the `prod` values.
+
+```bash
+cd server
+git pull
+docker compose up -d --build
+```
+
+The container runs the `prod` profile and publishes no port. Point the reverse proxy at `http://jigu-server:8080`.
 
 Only the server calls LL2, and it collects launches in every profile. Set the environment variable `JIGU_COLLECTOR_ENABLED=false` to turn that off. The development API has no practical rate limit but its data lags by a few days. The production API allows 15 requests per hour and the collector uses about 8.
 `GET /api/launches?type=upcoming|previous&size=20` and `GET /api/launches/{id}` serve the stored data.
