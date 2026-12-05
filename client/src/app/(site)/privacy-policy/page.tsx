@@ -41,7 +41,7 @@ const cookies = [
   },
   { label: "방문 통계", body: "Google Analytics가 방문자를 구분하는 쿠키를 사용합니다." },
   { label: "영상", body: "발사 영상이 있는 페이지에서는 YouTube가 쿠키를 사용할 수 있습니다." },
-  { label: "시세", body: "홈의 시세 위젯에서 TradingView가 쿠키를 사용할 수 있습니다." },
+  { label: "시세", body: "홈과 발사 상세의 시세 위젯에서 TradingView가 쿠키를 사용할 수 있습니다." },
 ];
 
 const externals = [
@@ -57,7 +57,7 @@ const externals = [
     label: "TradingView",
     body: (
       <>
-        홈에서 우주 기업의 시세를 보여줄 때 접속합니다.{" "}
+        홈과 발사 상세에서 우주 기업의 시세를 보여줄 때 접속합니다.{" "}
         <TextLink href="https://www.tradingview.com/privacy-policy/">TradingView 개인정보처리방침</TextLink>
       </>
     ),

@@ -3,29 +3,18 @@
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { CaretLeftIcon, CaretRightIcon } from "@phosphor-icons/react";
 import { AgencyLogo } from "@/components/agency-logo";
+import { CompanyQuote } from "@/components/company-quote";
 import { TextLink } from "@/components/info-page";
 import { Button } from "@/components/ui/button";
 import { formatRelative } from "@/lib/format-time";
 import { remaining } from "@/lib/home-view";
 import { koRocket } from "@/lib/korean-names";
 import { launchStatus } from "@/lib/launch-status";
-import { companyLaunches, LAUNCH_COMPANIES, OTHER_COMPANIES, type SpaceCompany } from "@/lib/space-companies";
+import { companyLaunches, LAUNCH_COMPANIES, OTHER_COMPANIES } from "@/lib/space-companies";
 import { cn } from "@/lib/utils";
 import type { Launch } from "@/types/launch";
 
 const LINE = "flex h-auto w-full flex-col items-stretch gap-0 px-3 py-1 text-left";
-
-// 위젯 101px 안에 시세 상자와 TradingView 표시 줄이 들어간다. 표시 줄은 이용 조건이라 지우지 않는다.
-function Quote({ company }: { company: SpaceCompany }) {
-  return (
-    <iframe
-      src={`/tradingview-quote.html?symbol=${company.symbol}`}
-      title={`${company.name} 시세`}
-      loading="lazy"
-      className="block h-[101px] w-full border-0 [color-scheme:normal]"
-    />
-  );
-}
 
 function LaunchName({ launch }: { launch: Launch }) {
   return <>{koRocket(launch.rocketName)}, {launch.missionName ?? launch.name}</>;
@@ -47,7 +36,7 @@ function LaunchCompanyTile({ company, upcoming, previous, now, onOpen, className
         {sample && <AgencyLogo launch={sample} decorative className="size-4" />}
         <span className="truncate">{company.name}</span>
       </p>
-      <Quote company={company} />
+      <CompanyQuote company={company} />
       {last && (
         <Button variant="ghost" className={LINE} onClick={() => onOpen(last.id)}>
           <span className="flex justify-between gap-2 text-[11px]">
@@ -139,7 +128,7 @@ export function SpaceCompanies(props: {
               <span className="truncate font-semibold">{company.name}</span>
               <span className="shrink-0 text-[11px] text-muted-foreground">{company.business}</span>
             </p>
-            <Quote company={company} />
+            <CompanyQuote company={company} />
           </div>
         ))}
       </Pager>

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useState, useTransition } from "react";
 import { addComment, deleteComment } from "@/app/actions/comments";
 import { formatLaunchTime } from "@/lib/format-time";
+import { cn } from "@/lib/utils";
 import type { ActionResult, Comment } from "@/types/member";
 import { useSession } from "./session-provider";
 import {
@@ -18,12 +19,12 @@ import {
   AlertDialogTrigger,
 } from "./ui/alert-dialog";
 import { Button } from "./ui/button";
-import { Section } from "./section";
+import { Panel } from "./launch/panel";
 import { Textarea } from "./ui/textarea";
 
 const MAX_LENGTH = 1000;
 
-export function Comments({ launchId }: { launchId: string }) {
+export function Comments({ launchId, className }: { launchId: string; className?: string }) {
   const { member, loading, refresh } = useSession();
   const [comments, setComments] = useState<Comment[] | null>(null);
   const [loadFailed, setLoadFailed] = useState(false);
@@ -61,102 +62,100 @@ export function Comments({ launchId }: { launchId: string }) {
   }
 
   return (
-    <Section title={`댓글${comments ? ` ${comments.length}` : ""}`}>
-      <div className="flex flex-col gap-4 pt-3 text-sm">
-        {member ? (
-          <form
-            className="flex flex-col gap-2"
-            onSubmit={(event) => {
-              event.preventDefault();
-              run(
-                () => addComment(launchId, draft),
-                () => setDraft(""),
-              );
-            }}
-          >
-            <Textarea
-              aria-label="댓글"
-              value={draft}
-              onChange={(event) => setDraft(event.target.value)}
-              maxLength={MAX_LENGTH}
-              rows={3}
-              placeholder="댓글을 입력하세요"
-            />
-            <div className="flex items-center justify-between">
-              <span className="text-muted-foreground tabular-nums">
-                {draft.length}/{MAX_LENGTH}
-              </span>
-              <Button type="submit" size="sm" disabled={pending || !draft.trim()}>
-                등록
-              </Button>
-            </div>
-          </form>
-        ) : (
-          !loading && (
-            <p className="text-muted-foreground">
-              <Link
-                href={`/login?next=${encodeURIComponent(`/launch/${launchId}`)}`}
-                className="underline underline-offset-4"
-              >
-                로그인
-              </Link>
-              하면 댓글을 쓸 수 있습니다.
-            </p>
-          )
-        )}
-        {error && (
-          <p role="alert" className="text-red-500">
-            {error}
+    <Panel title={`댓글${comments ? ` ${comments.length}` : ""}`} className={cn("flex flex-col", className)} contentClassName="flex min-h-0 flex-col gap-3">
+      {member ? (
+        <form
+          className="flex flex-col gap-2"
+          onSubmit={(event) => {
+            event.preventDefault();
+            run(
+              () => addComment(launchId, draft),
+              () => setDraft(""),
+            );
+          }}
+        >
+          <Textarea
+            aria-label="댓글"
+            value={draft}
+            onChange={(event) => setDraft(event.target.value)}
+            maxLength={MAX_LENGTH}
+            rows={2}
+            placeholder="댓글을 입력하세요"
+          />
+          <div className="flex items-center justify-between">
+            <span className="text-muted-foreground tabular-nums">
+              {draft.length}/{MAX_LENGTH}
+            </span>
+            <Button type="submit" size="sm" disabled={pending || !draft.trim()}>
+              등록
+            </Button>
+          </div>
+        </form>
+      ) : (
+        !loading && (
+          <p className="text-muted-foreground">
+            <Link
+              href={`/login?next=${encodeURIComponent(`/launch/${launchId}`)}`}
+              className="underline underline-offset-4"
+            >
+              로그인
+            </Link>
+            하면 댓글을 쓸 수 있습니다.
           </p>
-        )}
-        {loadFailed && (
-          <p className="text-muted-foreground">댓글을 불러오지 못했습니다.</p>
-        )}
-        {comments?.length === 0 && (
-          <p className="text-muted-foreground">아직 댓글이 없습니다.</p>
-        )}
-        <ul>
-          {comments?.map((comment) => (
-            <li key={comment.id} className="flex flex-col gap-1 border-b py-3">
-              <div className="flex items-center justify-between gap-2">
-                <span>
-                  <span className="font-bold">{comment.nickname}</span>
-                  <span className="text-muted-foreground ml-2 text-xs">
-                    {formatLaunchTime(comment.createdAt, "MIN")}
-                  </span>
+        )
+      )}
+      {error && (
+        <p role="alert" className="text-red-500">
+          {error}
+        </p>
+      )}
+      {loadFailed && (
+        <p className="text-muted-foreground">댓글을 불러오지 못했습니다.</p>
+      )}
+      {comments?.length === 0 && (
+        <p className="text-muted-foreground">아직 댓글이 없습니다.</p>
+      )}
+      <ul className="min-h-0 overflow-y-auto [scrollbar-color:var(--border)_transparent] [scrollbar-width:thin]">
+        {comments?.map((comment) => (
+          <li key={comment.id} className="flex flex-col gap-1 border-t py-3">
+            <div className="flex items-center justify-between gap-2">
+              <span>
+                <span className="font-bold">{comment.nickname}</span>
+                <span className="text-muted-foreground ml-2 text-xs">
+                  {formatLaunchTime(comment.createdAt, "MIN")}
                 </span>
-                {member?.id === comment.authorId && (
-                  <AlertDialog>
-                    <AlertDialogTrigger asChild>
-                      <Button variant="ghost" size="sm" disabled={pending}>
+              </span>
+              {member?.id === comment.authorId && (
+                <AlertDialog>
+                  <AlertDialogTrigger asChild>
+                    <Button variant="ghost" size="sm" disabled={pending}>
+                      삭제
+                    </Button>
+                  </AlertDialogTrigger>
+                  <AlertDialogContent>
+                    <AlertDialogHeader>
+                      <AlertDialogTitle>댓글을 삭제할까요?</AlertDialogTitle>
+                      <AlertDialogDescription>
+                        삭제한 댓글은 되돌릴 수 없습니다.
+                      </AlertDialogDescription>
+                    </AlertDialogHeader>
+                    <AlertDialogFooter>
+                      <AlertDialogCancel>취소</AlertDialogCancel>
+                      <AlertDialogAction
+                        variant="destructive"
+                        onClick={() => run(() => deleteComment(comment.id))}
+                      >
                         삭제
-                      </Button>
-                    </AlertDialogTrigger>
-                    <AlertDialogContent>
-                      <AlertDialogHeader>
-                        <AlertDialogTitle>댓글을 삭제할까요?</AlertDialogTitle>
-                        <AlertDialogDescription>
-                          삭제한 댓글은 되돌릴 수 없습니다.
-                        </AlertDialogDescription>
-                      </AlertDialogHeader>
-                      <AlertDialogFooter>
-                        <AlertDialogCancel>취소</AlertDialogCancel>
-                        <AlertDialogAction
-                          variant="destructive"
-                          onClick={() => run(() => deleteComment(comment.id))}
-                        >
-                          삭제
-                        </AlertDialogAction>
-                      </AlertDialogFooter>
-                    </AlertDialogContent>
-                  </AlertDialog>
-                )}
-              </div>
-              <p className="whitespace-pre-line break-words">{comment.content}</p>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </Section>
+                      </AlertDialogAction>
+                    </AlertDialogFooter>
+                  </AlertDialogContent>
+                </AlertDialog>
+              )}
+            </div>
+            <p className="whitespace-pre-line break-words">{comment.content}</p>
+          </li>
+        ))}
+      </ul>
+    </Panel>
   );
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 
 // 저장소의 값은 사용자가 바꿀 수 있고 깨져 있을 수도 있다.
 function read(key: string): string[] {
@@ -22,16 +22,21 @@ export function useStoredIds(key: string, limit = Infinity) {
     setIds(read(key));
   }, [key]);
 
-  const save = (next: (prev: string[]) => string[]) =>
-    setIds((prev) => {
-      const value = next(prev).slice(0, limit);
-      localStorage.setItem(key, JSON.stringify(value));
-      return value;
-    });
+  const save = useCallback(
+    (next: (prev: string[]) => string[]) =>
+      setIds((prev) => {
+        const value = next(prev).slice(0, limit);
+        localStorage.setItem(key, JSON.stringify(value));
+        return value;
+      }),
+    [key, limit],
+  );
+  // 화면을 연 것을 effect에서 기록하므로 렌더마다 같은 함수여야 한다.
+  const push = useCallback((id: string) => save((prev) => [id, ...prev.filter((x) => x !== id)]), [save]);
 
   return {
     ids,
     toggle: (id: string) => save((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [id, ...prev])),
-    push: (id: string) => save((prev) => [id, ...prev.filter((x) => x !== id)]),
+    push,
   };
 }

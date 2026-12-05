@@ -39,7 +39,7 @@ export function SidePanel({ upcoming, favorite, recent, live, agencies, now, fav
         <MiniLaunches {...list} launches={soon} emptyText="예정된 발사가 없습니다." />
       </>
     ),
-    recent: <MiniLaunches {...list} launches={recent} emptyText="표에서 발사를 고르면 여기에 남습니다." />,
+    recent: <MiniLaunches {...list} launches={recent} emptyText="발사를 열어 보면 여기에 남습니다." />,
     live: <MiniLaunches {...list} launches={live} emptyText="지금 중계 중인 발사가 없습니다." />,
     agency: <AgencyList agencies={agencies} />,
   };

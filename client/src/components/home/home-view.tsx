@@ -55,7 +55,6 @@ export function HomeView({ upcoming, previous }: { upcoming: Launch[]; previous:
   // 표 밖에서 발사를 고른 경우. 옆 패널이 없는 폭에서는 고른 것이 보이지 않으므로 상세 화면으로 간다.
   const open = (id: string) => {
     if (!window.matchMedia(PREVIEW_VISIBLE).matches) {
-      recent.push(id);
       router.push(`/launch/${id}`);
       return;
     }
