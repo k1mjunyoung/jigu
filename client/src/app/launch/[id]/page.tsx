@@ -25,6 +25,7 @@ export async function generateMetadata({
   return {
     title: launch.name,
     description,
+    alternates: { canonical: `/launch/${launch.id}` },
     openGraph: { title: launch.name, description, images },
     twitter: {
       card: "summary_large_image",

@@ -1,4 +1,4 @@
-const url = process.env.NEXT_PUBLIC_BASE_URL ?? "https://jigu.dev";
+const url = process.env.NEXT_PUBLIC_BASE_URL ?? "https://www.jigu.dev";
 
 export const siteConfig = {
   name: process.env.NEXT_PUBLIC_SITE_NAME ?? "jigu",

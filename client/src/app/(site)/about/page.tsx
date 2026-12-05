@@ -5,6 +5,7 @@ import { siteConfig } from "@/config/site";
 
 export const metadata: Metadata = {
   title: "소개",
+  alternates: { canonical: "/about" },
   description: `${siteConfig.name}는 전 세계 로켓 발사 일정을 한국 시간으로 보여주는 사이트입니다.`,
 };
 
