@@ -47,21 +47,23 @@ export function HomeView({ upcoming, previous }: { upcoming: Launch[]; previous:
   const live = all.filter((l) => l.webcastLive);
   const next = pickNextLaunch(upcoming, now);
 
-  const select = (id: string) => {
-    setSelected(id);
-    recent.push(id);
-  };
-
-  // 표 밖에서 발사를 고른 경우. 옆 패널이 없는 폭에서는 고른 것이 보이지 않으므로 상세 화면으로 간다.
-  const open = (id: string) => {
+  // 발사를 고르면 미리보기에 보여준다. 미리보기가 없는 폭에서는 골라도 보이는 것이 없으므로 상세 화면으로 간다.
+  const select = (id: string, reveal?: () => void) => {
     if (!window.matchMedia(PREVIEW_VISIBLE).matches) {
       router.push(`/launch/${id}`);
       return;
     }
-    setTab(previous.some((l) => l.id === id) ? "previous" : "upcoming");
-    setFilter(DEFAULT_FILTER);
-    select(id);
+    reveal?.();
+    setSelected(id);
+    recent.push(id);
   };
+
+  // 표 밖에서 고른 경우에는 그 발사가 있는 탭을 열고 필터를 푼다.
+  const open = (id: string) =>
+    select(id, () => {
+      setTab(previous.some((l) => l.id === id) ? "previous" : "upcoming");
+      setFilter(DEFAULT_FILTER);
+    });
 
   const favoriteList = { now, favorites: favorites.ids, onFavorite: favorites.toggle };
   const table = { ...favoriteList, selectedId: current?.id, onSelect: select };

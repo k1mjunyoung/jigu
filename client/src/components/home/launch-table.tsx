@@ -56,7 +56,8 @@ export function LaunchTable({ launches, now, emptyText, favorites, onFavorite, s
             const country = koProviderCountry(launch.providerName, launch.providerCountryCode);
             return (
               <TableRow key={launch.id} data-state={selectedId === launch.id ? "selected" : undefined}
-                onClick={() => onSelect(launch.id)} className="h-16 cursor-pointer">
+                // 이름 링크를 누른 것은 링크에 맡긴다. 줄까지 받으면 두 번 이동하고, 새 탭으로 열어도 지금 화면이 바뀐다.
+                onClick={(e) => { if (!(e.target as Element).closest("a")) onSelect(launch.id); }} className="h-16 cursor-pointer">
                 {/* 관심 숨김
                 <TableCell className="px-0 @[30rem]:px-1">
                   <HeartButton on={favorites.includes(launch.id)} onToggle={() => onFavorite(launch.id)} />
