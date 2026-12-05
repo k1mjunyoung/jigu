@@ -6,12 +6,6 @@ import Searchbar from "@/components/searchbar";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
-const LINKS = [
-  ["홈", "/"],
-  ["발사 검색", "/search"],
-  ["소개", "/about"],
-] as const;
-
 // 홈에서는 로고가 화면의 제목이다. 다른 화면은 제목을 본문에 둔다.
 export function TopNav({ home }: { home: boolean }) {
   const Brand = home ? "h1" : "div";
@@ -20,12 +14,10 @@ export function TopNav({ home }: { home: boolean }) {
       <Brand className="flex h-16 items-center">
         <Link href="/"><Logo className="h-7 w-auto" /></Link>
       </Brand>
-      <nav className="hidden items-center gap-1 md:flex">
-        {LINKS.map(([label, href]) => (
-          <Button key={href} asChild variant="ghost" className={cn("text-sm", !(home && href === "/") && "text-muted-foreground")}>
-            <Link href={href} aria-current={home && href === "/" ? "page" : undefined}>{label}</Link>
-          </Button>
-        ))}
+      <nav className="hidden md:block">
+        <Button asChild variant="ghost" className={cn("text-sm", !home && "text-muted-foreground")}>
+          <Link href="/" aria-current={home ? "page" : undefined}>홈</Link>
+        </Button>
       </nav>
       <div className="order-last w-full pb-3 sm:order-none sm:ml-auto sm:w-72 sm:pb-0">
         <Suspense fallback={null}><Searchbar /></Suspense>
