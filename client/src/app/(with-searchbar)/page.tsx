@@ -1,7 +1,7 @@
 import { LaunchList } from "@/components/launch-list";
 import { NextLaunch } from "@/components/next-launch";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { siteConfig } from "@/config/site";
+// import { siteConfig } from "@/config/site";
 import { getPreviousLaunches, getUpcomingLaunches } from "@/lib/api";
 
 const TAB = "flex-none px-4 text-sm";
@@ -23,7 +23,7 @@ export default async function Home() {
           <TabsTrigger value="previous" className={TAB}>지난 발사</TabsTrigger>
         </TabsList>
         <TabsContent value="upcoming" forceMount className={PANEL}>
-          <p className="mt-2 flex justify-end gap-3 text-xs text-muted-foreground">
+          {/* <p className="mt-2 flex justify-end gap-3 text-xs text-muted-foreground">
             <a
               href={siteConfig.calendarSubscribeUrl}
               className="text-muted-foreground underline underline-offset-4"
@@ -33,7 +33,7 @@ export default async function Home() {
             <a href="/calendar.ics" className="text-muted-foreground underline underline-offset-4">
               ICS 내려받기
             </a>
-          </p>
+          </p> */}
           <LaunchList launches={upcomingLaunches} emptyText="예정된 발사가 없습니다." />
         </TabsContent>
         <TabsContent value="previous" forceMount className={PANEL}>

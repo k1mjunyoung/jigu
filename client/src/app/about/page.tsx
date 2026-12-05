@@ -25,8 +25,8 @@ const features = [
     label: "캘린더",
     body: (
       <>
-        <TextLink href={calendarSubscribeUrl}>구독</TextLink>하면 날짜가 정해진 발사가 내 캘린더에 들어옵니다.{" "}
-        <TextLink href="/calendar.ics">ICS 파일</TextLink>로 내려받을 수도 있습니다.
+        <TextLink href={calendarSubscribeUrl}>구독</TextLink>하면 날짜가 정해진 발사가 내 캘린더에 들어옵니다.
+        {/* {" "}<TextLink href="/calendar.ics">ICS 파일</TextLink>로 내려받을 수도 있습니다. */}
       </>
     ),
   },
