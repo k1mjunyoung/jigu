@@ -1,9 +1,6 @@
-import { AuthNav } from "@/components/auth-nav";
-import { Logo } from "@/components/logo";
 import { SessionProvider } from "@/components/session-provider";
 import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
 import "./globals.css";
-import Link from "next/link";
 import { JetBrains_Mono } from "next/font/google";
 import { cn } from "@/lib/utils";
 import type { Metadata } from "next";
@@ -55,22 +52,7 @@ export default function RootLayout({
     <html lang="ko" className={cn("dark", jetbrainsMono.variable)}>
       <body>
         <SessionProvider>
-          <div className="max-w-[768px] px-4 min-h-screen mx-auto bg-background">
-            <header className="flex items-center justify-between">
-              <h1 className="my-6 flex items-center">
-                <Link href={"/"}>
-                  <Logo className="h-9 w-auto" />
-                </Link>
-              </h1>
-              <AuthNav />
-            </header>
-            <main>{children}</main>
-            <footer className="py-24 flex flex-wrap gap-4 text-sm text-muted-foreground">
-              <span>©2026 JIGU.DEV</span>
-              <Link href="/about">소개</Link>
-              <Link href="/privacy-policy">개인정보처리방침</Link>
-            </footer>
-          </div>
+          {children}
         </SessionProvider>
       </body>
       <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS_ID!} />

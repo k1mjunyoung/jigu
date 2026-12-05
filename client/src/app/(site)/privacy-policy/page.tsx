@@ -41,6 +41,7 @@ const cookies = [
   },
   { label: "방문 통계", body: "Google Analytics가 방문자를 구분하는 쿠키를 사용합니다." },
   { label: "영상", body: "발사 영상이 있는 페이지에서는 YouTube가 쿠키를 사용할 수 있습니다." },
+  { label: "시세", body: "홈과 발사 상세의 시세 위젯에서 TradingView가 쿠키를 사용할 수 있습니다." },
 ];
 
 const externals = [
@@ -51,6 +52,15 @@ const externals = [
   {
     label: "YouTube",
     body: <>발사 상세 페이지에서 영상을 보여줄 때 접속합니다. {googlePrivacy}</>,
+  },
+  {
+    label: "TradingView",
+    body: (
+      <>
+        홈과 발사 상세에서 우주 기업의 시세를 보여줄 때 접속합니다.{" "}
+        <TextLink href="https://www.tradingview.com/privacy-policy/">TradingView 개인정보처리방침</TextLink>
+      </>
+    ),
   },
   {
     label: "발사 사진",
@@ -95,6 +105,14 @@ export default function PrivacyPolicyPage() {
           브라우저 설정에서 쿠키를 지우거나 막을 수 있습니다. 쿠키를 막으면 로그인할 수 없습니다. Google
           Analytics 수집은{" "}
           <TextLink href="https://tools.google.com/dlpage/gaoptout">차단 부가기능</TextLink>으로도 끌 수 있습니다.
+        </InfoText>
+      </Section>
+
+      <Section title="브라우저에만 남는 정보">
+        {/* 관심 숨김: 계정과 연동할 때 관심 발사의 저장 위치를 다시 적는다. */}
+        <InfoText>
+          최근 본 발사는 브라우저 저장소에만 남고 서버로 보내지 않습니다. 브라우저의 사이트 데이터를
+          지우면 함께 지워집니다.
         </InfoText>
       </Section>
 
