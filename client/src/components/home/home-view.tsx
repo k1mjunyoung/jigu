@@ -2,13 +2,13 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
 import { AppFrame } from "@/components/frame/app-frame";
 import { AgencyList, MiniLaunches } from "@/components/frame/launch-lists";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { agencies, DEFAULT_FILTER, filterLaunches, shortTime } from "@/lib/home-view";
+import { agencies, DEFAULT_FILTER, type Filter, filterLaunches, shortTime } from "@/lib/home-view";
 import { koRocket } from "@/lib/korean-names";
 import { pickNextLaunch } from "@/lib/launch-view";
+import { useHistoryState } from "@/lib/use-history-state";
 import { useNow } from "@/lib/use-now";
 import { useStoredIds } from "@/lib/use-stored-ids";
 import { cn } from "@/lib/utils";
@@ -20,6 +20,14 @@ import { SpaceCompanies } from "./space-companies";
 
 type Tab = "upcoming" | "previous" | "agency" | "favorite";
 
+// 발사를 열었다가 뒤로 와도 남아야 하는 것.
+interface HomeState {
+  tab: Tab;
+  filter: Filter;
+  selected: string | null;
+}
+const INITIAL: HomeState = { tab: "upcoming", filter: DEFAULT_FILTER, selected: null };
+
 const TRIGGER = "flex-none px-3 text-sm";
 // 숨긴 탭도 HTML에 남겨 검색 엔진이 두 목록의 링크를 모두 읽게 한다.
 const PANEL = "data-[state=inactive]:hidden";
@@ -28,9 +36,7 @@ const PREVIEW_VISIBLE = "(min-width: 80rem)"; // Tailwind의 xl
 export function HomeView({ upcoming, previous }: { upcoming: Launch[]; previous: Launch[] }) {
   const router = useRouter();
   const now = useNow();
-  const [tab, setTab] = useState<Tab>("upcoming");
-  const [filter, setFilter] = useState(DEFAULT_FILTER);
-  const [selected, setSelected] = useState<string | null>(null);
+  const [{ tab, filter, selected }, update] = useHistoryState("jiguHome", INITIAL);
   const favorites = useStoredIds("jigu-favorites");
   const recent = useStoredIds("jigu-recent", 8);
 
@@ -48,22 +54,18 @@ export function HomeView({ upcoming, previous }: { upcoming: Launch[]; previous:
   const next = pickNextLaunch(upcoming, now);
 
   // 발사를 고르면 미리보기에 보여준다. 미리보기가 없는 폭에서는 골라도 보이는 것이 없으므로 상세 화면으로 간다.
-  const select = (id: string, reveal?: () => void) => {
+  const select = (id: string, change: Partial<HomeState> = {}) => {
     if (!window.matchMedia(PREVIEW_VISIBLE).matches) {
       router.push(`/launch/${id}`);
       return;
     }
-    reveal?.();
-    setSelected(id);
+    update({ ...change, selected: id });
     recent.push(id);
   };
 
   // 표 밖에서 고른 경우에는 그 발사가 있는 탭을 열고 필터를 푼다.
   const open = (id: string) =>
-    select(id, () => {
-      setTab(previous.some((l) => l.id === id) ? "previous" : "upcoming");
-      setFilter(DEFAULT_FILTER);
-    });
+    select(id, { tab: previous.some((l) => l.id === id) ? "previous" : "upcoming", filter: DEFAULT_FILTER });
 
   const favoriteList = { now, favorites: favorites.ids, onFavorite: favorites.toggle };
   const table = { ...favoriteList, selectedId: current?.id, onSelect: select };
@@ -85,7 +87,7 @@ export function HomeView({ upcoming, previous }: { upcoming: Launch[]; previous:
 
         <SpaceCompanies upcoming={upcoming} previous={previous} now={now} onOpen={open} />
 
-        <Tabs value={tab} onValueChange={(value) => setTab(value as Tab)} className="mt-4">
+        <Tabs value={tab} onValueChange={(value) => update({ tab: value as Tab })} className="mt-4">
           <TabsList variant="line" className="justify-start">
             <TabsTrigger value="upcoming" className={TRIGGER}>예정 발사</TabsTrigger>
             <TabsTrigger value="previous" className={TRIGGER}>지난 발사</TabsTrigger>
@@ -94,7 +96,7 @@ export function HomeView({ upcoming, previous }: { upcoming: Launch[]; previous:
             <TabsTrigger value="favorite" className={cn(TRIGGER, "lg:hidden")}>관심</TabsTrigger> */}
           </TabsList>
           <div className="mt-2 text-sm">
-            {rows && <FilterBar filter={filter} onChange={setFilter} showPeriod={tab === "upcoming"} />}
+            {rows && <FilterBar filter={filter} onChange={(next) => update({ filter: next })} showPeriod={tab === "upcoming"} />}
             <div className="mt-3 flex gap-4">
               <div className="min-w-0 flex-1">
                 <TabsContent value="upcoming" forceMount className={PANEL}>
