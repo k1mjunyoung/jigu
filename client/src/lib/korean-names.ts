@@ -27,6 +27,7 @@ const AGENCIES: Record<string, string> = {
   "Orienspace Technology": "오리엔스페이스",
   "European Space Agency": "유럽우주국(ESA)",
   ExPace: "엑스페이스",
+  "Japan Aerospace Exploration Agency": "일본우주국(JAXA)",
   "Russian Space Forces": "러시아 우주군",
   "National Aeronautics and Space Administration": "미국 항공우주국(NASA)",
   "Korea Aerospace Research Institute": "한국항공우주연구원",
@@ -75,6 +76,7 @@ const LOCATIONS: Record<number, string> = {
   18: "보스토치니 우주기지 (러시아)",
   19: "타이위안 위성발사센터 (중국)",
   21: "월롭스 비행시설 (미국)",
+  24: "우치노우라 우주공간관측소 (일본)",
   26: "다네가시마 우주센터 (일본)",
   27: "케네디 우주센터 (미국)",
   143: "스페이스X 스타베이스 (미국)",
@@ -100,4 +102,24 @@ export function koRocket(name: string | null): string {
 
 export function koLocation(id: number | null, name: string | null): string {
   return (id === null ? undefined : LOCATIONS[id]) ?? name ?? UNKNOWN;
+}
+
+// 국가를 따로 보여주는 표에서는 발사장 뒤의 괄호(국가와 지명)를 뺀다.
+export function koSite(id: number | null, name: string | null): string {
+  return koLocation(id, name).replace(/ \([^()]*\)$/, "");
+}
+
+// LL2는 여러 나라가 함께 세운 기관도 나라를 하나만 준다.
+const SHARED_AGENCIES: Record<string, string> = { "European Space Agency": "EU" };
+
+const COUNTRIES: Record<string, string> = { EU: "유럽", KR: "한국" };
+const regionNames = new Intl.DisplayNames(["ko"], { type: "region" });
+
+// 발사 기관의 국가. 발사장이 있는 나라와는 다를 수 있다.
+export function koProviderCountry(name: string | null, code: string | null): { flag: string; name: string } | null {
+  const country = (name && SHARED_AGENCIES[name]) || code;
+  if (!country || !/^[A-Z]{2}$/.test(country)) return null;
+  // 국기 이모지는 두 글자 국가 코드를 지역 표시 문자로 바꾼 것이다.
+  const flag = String.fromCodePoint(...[...country].map((letter) => 0x1f1e6 + letter.charCodeAt(0) - 65));
+  return { flag, name: COUNTRIES[country] ?? regionNames.of(country) ?? country };
 }

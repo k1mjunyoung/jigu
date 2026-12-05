@@ -15,7 +15,7 @@ import { Badge } from "./ui/badge";
 import { Button } from "./ui/button";
 import { Card } from "./ui/card";
 
-// 홈과 상세 화면의 큰 상자. 사진 위에 그라데이션을 깔고 발사 정보를 얹는다.
+// 상세 화면의 큰 상자. 사진 위에 그라데이션을 깔고 발사 정보를 얹는다.
 export function LaunchHero({
   launch,
   now,

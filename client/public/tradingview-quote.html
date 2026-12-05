@@ -1,0 +1,27 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>TradingView 시세</title>
+<!-- 홈의 iframe에서만 연다. color-scheme을 정하면 위젯 뒤가 흰색으로 칠해지므로 두지 않는다. -->
+<style>html,body{margin:0;overflow:hidden;background:transparent}</style>
+<!-- TradingView Widget BEGIN -->
+<div class="tradingview-widget-container">
+  <div class="tradingview-widget-container__widget"></div>
+  <div class="tradingview-widget-copyright"><a rel="noopener nofollow" target="_blank"><span class="blue-text"></span></a><span class="trademark"> by TradingView</span></div>
+</div>
+<!-- TradingView Widget END -->
+<script>
+  // 주소의 symbol은 누구나 바꿀 수 있으므로 거래소:티커 모양만 받는다.
+  const symbol = new URLSearchParams(location.search).get("symbol") ?? "";
+  if (/^(NASDAQ|NYSE):[A-Z]{1,6}$/.test(symbol)) {
+    const ticker = symbol.split(":")[1];
+    const link = document.querySelector(".tradingview-widget-copyright a");
+    link.href = "https://www.tradingview.com/symbols/" + symbol.replace(":", "-") + "/";
+    link.firstElementChild.textContent = ticker + " 시세";
+    const script = document.createElement("script");
+    script.src = "https://s3.tradingview.com/external-embedding/embed-widget-single-quote.js";
+    script.async = true;
+    script.textContent = JSON.stringify({ symbol, width: "100%", colorTheme: "dark", isTransparent: true, locale: "kr" });
+    document.querySelector(".tradingview-widget-container").appendChild(script);
+  }
+</script>
