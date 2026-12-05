@@ -6,7 +6,6 @@ import "./globals.css";
 import Link from "next/link";
 import { JetBrains_Mono } from "next/font/google";
 import { cn } from "@/lib/utils";
-import { Badge } from "@/components/ui/badge";
 import type { Metadata } from "next";
 import { siteConfig } from "@/config/site";
 import { GoogleAnalytics } from "@next/third-parties/google";
@@ -58,11 +57,10 @@ export default function RootLayout({
         <SessionProvider>
           <div className="max-w-[768px] px-4 min-h-screen mx-auto bg-background">
             <header className="flex items-center justify-between">
-              <h1 className="my-6 flex items-center gap-3">
+              <h1 className="my-6 flex items-center">
                 <Link href={"/"}>
                   <Logo className="h-9 w-auto" />
                 </Link>
-                <Badge variant="secondary">BETA</Badge>
               </h1>
               <AuthNav />
             </header>
