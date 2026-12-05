@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 };
 
 // 서버가 저장하는 항목이나 화면이 접속하는 외부 서비스가 바뀌면 이 페이지도 함께 고친다.
-const UPDATED = "2026년 12월 5일";
+const UPDATED = "2026년 12월 6일";
 
 const { contactEmail } = siteConfig;
 const mail = <TextLink href={`mailto:${contactEmail}`}>{contactEmail}</TextLink>;
@@ -31,6 +31,10 @@ const retention = [
   {
     label: "로그인 기록",
     body: "로그아웃하면 바로 지웁니다. 로그아웃하지 않은 기록은 30일이 지나면 쓸 수 없고, 계정을 삭제할 때 지웁니다.",
+  },
+  {
+    label: "방문 통계",
+    body: "Google Analytics가 모은 방문 기록은 14개월 동안 보관합니다. 방문자를 구분하는 정보는 다시 방문하면 그때부터 14개월을 셉니다. 개인을 가리지 않고 합산한 통계는 더 오래 남습니다.",
   },
 ];
 
