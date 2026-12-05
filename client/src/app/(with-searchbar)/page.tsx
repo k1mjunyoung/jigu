@@ -25,7 +25,7 @@ export default async function Home() {
         <TabsContent value="upcoming" forceMount className={PANEL}>
           <p className="mt-2 flex justify-end gap-3 text-xs text-muted-foreground">
             <a
-              href={`${siteConfig.url.replace(/^https?:/, "webcal:")}/calendar.ics`}
+              href={siteConfig.calendarSubscribeUrl}
               className="text-muted-foreground underline underline-offset-4"
             >
               캘린더 구독

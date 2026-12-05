@@ -68,7 +68,7 @@ export default function RootLayout({
             <main>{children}</main>
             <footer className="py-24 flex flex-wrap gap-4 text-sm text-muted-foreground">
               <span>©2026 JIGU.DEV</span>
-              <Link href="/about">About</Link>
+              <Link href="/about">소개</Link>
               <Link href="/privacy-policy">개인정보처리방침</Link>
             </footer>
           </div>
