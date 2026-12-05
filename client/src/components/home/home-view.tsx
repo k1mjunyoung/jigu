@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { SiteFooter } from "@/components/site-footer";
+import { AppFrame } from "@/components/frame/app-frame";
+import { AgencyList, MiniLaunches } from "@/components/frame/launch-lists";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { agencies, DEFAULT_FILTER, filterLaunches, shortTime } from "@/lib/home-view";
 import { koRocket } from "@/lib/korean-names";
@@ -13,13 +14,9 @@ import { useStoredIds } from "@/lib/use-stored-ids";
 import { cn } from "@/lib/utils";
 import type { Launch } from "@/types/launch";
 import { FilterBar } from "./filter-bar";
-import { AgencyList, MiniLaunches } from "./launch-lists";
 import { LaunchPreview } from "./launch-preview";
 import { LaunchTable } from "./launch-table";
-import { SidePanel } from "./side-panel";
 import { SpaceCompanies } from "./space-companies";
-import { Ticker } from "./ticker";
-import { TopNav } from "./top-nav";
 
 type Tab = "upcoming" | "previous" | "agency" | "favorite";
 
@@ -71,63 +68,56 @@ export function HomeView({ upcoming, previous }: { upcoming: Launch[]; previous:
   const table = { ...favoriteList, selectedId: current?.id, onSelect: select };
 
   return (
-    <div className="flex min-h-screen pb-11">
-      <div className="min-w-0 flex-1">
-        <TopNav />
-        <main className="m-2 rounded-2xl border bg-card/40 p-3 sm:m-3 sm:p-5">
-          <p className="flex flex-wrap gap-x-4 gap-y-1 text-sm font-semibold">
-            <span>
-              <span className={cn("mr-2 inline-block size-2 rounded-full", live.length ? "bg-destructive" : "bg-muted-foreground/50")} />
-              {live.length ? `중계 ${live.length}건` : "지금 중계 없음"}
-            </span>
-            {next && (
-              <Link href={`/launch/${next.id}`} className="text-muted-foreground">
-                다음 발사 {koRocket(next.rocketName)}, {shortTime(next, now)}
-              </Link>
-            )}
-          </p>
+    <AppFrame home upcoming={upcoming} previous={previous} now={now} favorites={favorites} recent={recent}>
+      <main className="m-2 rounded-2xl border bg-card/40 p-3 sm:m-3 sm:p-5">
+        <p className="flex flex-wrap gap-x-4 gap-y-1 text-sm font-semibold">
+          <span>
+            <span className={cn("mr-2 inline-block size-2 rounded-full", live.length ? "bg-destructive" : "bg-muted-foreground/50")} />
+            {live.length ? `중계 ${live.length}건` : "지금 중계 없음"}
+          </span>
+          {next && (
+            <Link href={`/launch/${next.id}`} className="text-muted-foreground">
+              다음 발사 {koRocket(next.rocketName)}, {shortTime(next, now)}
+            </Link>
+          )}
+        </p>
 
-          <SpaceCompanies upcoming={upcoming} previous={previous} now={now} onOpen={open} />
+        <SpaceCompanies upcoming={upcoming} previous={previous} now={now} onOpen={open} />
 
-          <Tabs value={tab} onValueChange={(value) => setTab(value as Tab)} className="mt-4">
-            <TabsList variant="line" className="justify-start">
-              <TabsTrigger value="upcoming" className={TRIGGER}>예정 발사</TabsTrigger>
-              <TabsTrigger value="previous" className={TRIGGER}>지난 발사</TabsTrigger>
-              <TabsTrigger value="agency" className={TRIGGER}>로켓 기업</TabsTrigger>
-              {/* 넓은 화면에는 오른쪽에 관심 패널이 있다. */}
-              <TabsTrigger value="favorite" className={cn(TRIGGER, "lg:hidden")}>관심</TabsTrigger>
-            </TabsList>
-            <div className="mt-2 text-sm">
-              {rows && <FilterBar filter={filter} onChange={setFilter} showPeriod={tab === "upcoming"} />}
-              <div className="mt-3 flex gap-4">
-                <div className="min-w-0 flex-1">
-                  <TabsContent value="upcoming" forceMount className={PANEL}>
-                    <LaunchTable {...table} launches={tables.upcoming} emptyText="조건에 맞는 발사가 없습니다. 필터를 풀어 보세요." />
-                  </TabsContent>
-                  <TabsContent value="previous" forceMount className={PANEL}>
-                    <LaunchTable {...table} launches={tables.previous} emptyText="조건에 맞는 발사가 없습니다. 필터를 풀어 보세요." />
-                  </TabsContent>
-                  <TabsContent value="agency" className="max-w-xl">
-                    <AgencyList agencies={companies} />
-                  </TabsContent>
-                  <TabsContent value="favorite" className="max-w-xl">
-                    <MiniLaunches {...favoriteList} launches={byIds(favorites.ids)} emptyText="하트를 누르면 여기에 모입니다. 이 브라우저에만 저장됩니다." />
-                  </TabsContent>
-                </div>
-                {current && (
-                  <aside className="sticky top-20 hidden w-80 shrink-0 self-start border-l pl-4 xl:block">
-                    <LaunchPreview key={current.id} launch={current} now={now} />
-                  </aside>
-                )}
+        <Tabs value={tab} onValueChange={(value) => setTab(value as Tab)} className="mt-4">
+          <TabsList variant="line" className="justify-start">
+            <TabsTrigger value="upcoming" className={TRIGGER}>예정 발사</TabsTrigger>
+            <TabsTrigger value="previous" className={TRIGGER}>지난 발사</TabsTrigger>
+            <TabsTrigger value="agency" className={TRIGGER}>로켓 기업</TabsTrigger>
+            {/* 넓은 화면에는 오른쪽에 관심 패널이 있다. */}
+            <TabsTrigger value="favorite" className={cn(TRIGGER, "lg:hidden")}>관심</TabsTrigger>
+          </TabsList>
+          <div className="mt-2 text-sm">
+            {rows && <FilterBar filter={filter} onChange={setFilter} showPeriod={tab === "upcoming"} />}
+            <div className="mt-3 flex gap-4">
+              <div className="min-w-0 flex-1">
+                <TabsContent value="upcoming" forceMount className={PANEL}>
+                  <LaunchTable {...table} launches={tables.upcoming} emptyText="조건에 맞는 발사가 없습니다. 필터를 풀어 보세요." />
+                </TabsContent>
+                <TabsContent value="previous" forceMount className={PANEL}>
+                  <LaunchTable {...table} launches={tables.previous} emptyText="조건에 맞는 발사가 없습니다. 필터를 풀어 보세요." />
+                </TabsContent>
+                <TabsContent value="agency" className="max-w-xl">
+                  <AgencyList agencies={companies} />
+                </TabsContent>
+                <TabsContent value="favorite" className="max-w-xl">
+                  <MiniLaunches {...favoriteList} launches={byIds(favorites.ids)} emptyText="하트를 누르면 여기에 모입니다. 이 브라우저에만 저장됩니다." />
+                </TabsContent>
               </div>
+              {current && (
+                <aside className="sticky top-20 hidden w-80 shrink-0 self-start border-l pl-4 xl:block">
+                  <LaunchPreview key={current.id} launch={current} now={now} />
+                </aside>
+              )}
             </div>
-          </Tabs>
-        </main>
-        <SiteFooter className="px-5 pt-2 pb-8" />
-      </div>
-      <SidePanel upcoming={upcoming} favorite={byIds(favorites.ids)} recent={byIds(recent.ids)} live={live}
-        agencies={companies} {...favoriteList} />
-      <Ticker upcoming={upcoming} now={now} />
-    </div>
+          </div>
+        </Tabs>
+      </main>
+    </AppFrame>
   );
 }

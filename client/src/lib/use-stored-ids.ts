@@ -13,6 +13,8 @@ function read(key: string): string[] {
 }
 
 // 관심 발사와 최근 본 발사의 id. 이 브라우저에만 남고 서버로 보내지 않는다.
+export type StoredIds = ReturnType<typeof useStoredIds>;
+
 export function useStoredIds(key: string, limit = Infinity) {
   const [ids, setIds] = useState<string[]>([]);
 

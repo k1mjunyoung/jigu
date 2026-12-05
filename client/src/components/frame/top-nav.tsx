@@ -12,16 +12,18 @@ const LINKS = [
   ["소개", "/about"],
 ] as const;
 
-export function TopNav() {
+// 홈에서는 로고가 화면의 제목이다. 다른 화면은 제목을 본문에 둔다.
+export function TopNav({ home }: { home: boolean }) {
+  const Brand = home ? "h1" : "div";
   return (
     <header className="sticky top-0 z-30 flex min-h-16 flex-wrap items-center gap-x-6 border-b bg-background px-5">
-      <h1 className="flex h-16 items-center">
+      <Brand className="flex h-16 items-center">
         <Link href="/"><Logo className="h-7 w-auto" /></Link>
-      </h1>
+      </Brand>
       <nav className="hidden items-center gap-1 md:flex">
         {LINKS.map(([label, href]) => (
-          <Button key={href} asChild variant="ghost" className={cn("text-sm", href !== "/" && "text-muted-foreground")}>
-            <Link href={href} aria-current={href === "/" ? "page" : undefined}>{label}</Link>
+          <Button key={href} asChild variant="ghost" className={cn("text-sm", !(home && href === "/") && "text-muted-foreground")}>
+            <Link href={href} aria-current={home && href === "/" ? "page" : undefined}>{label}</Link>
           </Button>
         ))}
       </nav>

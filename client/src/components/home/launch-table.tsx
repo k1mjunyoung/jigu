@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { AgencyLogo } from "@/components/agency-logo";
+import { HeartButton } from "@/components/frame/heart-button";
 import { LiveBadge } from "@/components/live-bade";
 import { Badge } from "@/components/ui/badge";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -11,7 +12,6 @@ import { koAgency, koProviderCountry, koRocket, koSite } from "@/lib/korean-name
 import { rowStatusLabel } from "@/lib/launch-view";
 import { cn } from "@/lib/utils";
 import type { Launch } from "@/types/launch";
-import { HeartButton } from "./heart-button";
 
 // 표의 폭은 옆 패널에 따라 달라지므로 화면이 아니라 표가 놓인 영역의 폭으로 칸을 편다.
 // 30rem부터 기업과 국가, 40rem부터 국가 이름과 상태, 45.5rem부터 발사장, 62rem부터 순서와 발사 시각.
