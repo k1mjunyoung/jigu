@@ -68,7 +68,7 @@ export function HomeView({ upcoming, previous }: { upcoming: Launch[]; previous:
 
   return (
     <AppFrame home upcoming={upcoming} previous={previous} now={now} favorites={favorites} recent={recent}>
-      <main className="m-2 rounded-2xl border bg-card/40 p-3 sm:m-3 sm:p-5">
+      <main className="p-5">
         <p className="flex flex-wrap gap-x-4 gap-y-1 text-sm font-semibold">
           <span>
             <span className={cn("mr-2 inline-block size-2 rounded-full", live.length ? "bg-destructive" : "bg-muted-foreground/50")} />

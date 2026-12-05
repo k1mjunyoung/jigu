@@ -43,7 +43,7 @@ export function LaunchDetailView({ launch, upcoming, previous }: { launch: Launc
 
   return (
     <AppFrame upcoming={upcoming} previous={previous} now={now} favorites={favorites} recent={recent}>
-      <main className="p-2 sm:p-3">
+      <main>
         {!hero && (
           <LaunchHeader launch={launch} view={view} now={now} actions={
             <>
@@ -53,8 +53,8 @@ export function LaunchDetailView({ launch, upcoming, previous }: { launch: Launc
             </>
           } />
         )}
-        <div className="flex flex-col gap-2 xl:flex-row xl:items-start">
-          <div className="flex min-w-0 flex-1 flex-col gap-2">
+        <div className="flex flex-col xl:flex-row">
+          <div className="flex min-w-0 flex-1 flex-col xl:border-r">
             {hero ? (
               <LaunchHero launch={launch} live={view.live} now={now} actions={(onImage) => (
                 <>
@@ -94,7 +94,7 @@ export function LaunchDetailView({ launch, upcoming, previous }: { launch: Launc
             )}
           </div>
           {/* 댓글이 적으면 칸도 작고, 많아지면 화면 높이에서 멈추고 안에서 넘긴다. 머리가 있으면 그만큼 낮다. */}
-          <Comments launchId={launch.id} className={cn("shrink-0 xl:sticky xl:top-[4.5rem] xl:w-[22rem]", hero ? "xl:max-h-[calc(100vh-8rem)]" : "xl:max-h-[calc(100vh-13.5rem)]")} />
+          <Comments launchId={launch.id} className={cn("shrink-0 xl:sticky xl:top-16 xl:w-[22rem] xl:self-start xl:border-b-0", hero ? "xl:max-h-[calc(100vh-7rem)]" : "xl:max-h-[calc(100vh-13.5rem)]")} />
         </div>
       </main>
     </AppFrame>

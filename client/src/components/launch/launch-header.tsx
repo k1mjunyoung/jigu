@@ -29,7 +29,7 @@ export function LaunchHeader({ launch, view, now, actions }: {
 
   // 머리의 폭은 옆 패널에 따라 달라지므로 요약 칸은 머리의 폭을 보고 두 줄로 편다.
   return (
-    <div className="@container flex flex-wrap items-center gap-x-6 gap-y-3 px-2 pt-1 pb-3">
+    <div className="@container flex flex-wrap items-center gap-x-6 gap-y-3 border-b px-5 py-4">
       <div className="min-w-0">
         <h1 className="flex items-center gap-2">
           <AgencyLogo launch={launch} decorative className="size-6 shrink-0" />

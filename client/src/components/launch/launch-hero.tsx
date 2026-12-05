@@ -23,7 +23,7 @@ export function LaunchHero({ launch, live, now, actions }: {
   const { net, netPrecision, statusId, statusName } = launch;
 
   return (
-    <Card className={cn("relative justify-end gap-0 rounded-2xl py-0", image && "min-h-[440px] text-white sm:min-h-[480px]")}>
+    <Card className={cn("relative justify-end gap-0 border-b bg-transparent py-0 ring-0", image && "min-h-[440px] text-white sm:min-h-[480px]")}>
       {/* 가로로 긴 원본을 높이에 맞춰 자르므로 좁은 칸에서도 잘리기 전 너비(약 960px)를 받는다. */}
       {image && <Image {...image} alt="" fill priority sizes="(min-width: 96rem) 100vw, 960px" className="object-cover object-top" />}
       <div className={cn("relative flex flex-col gap-1 px-5 pb-5", image ? "hero-scrim pt-28" : "pt-5")}>

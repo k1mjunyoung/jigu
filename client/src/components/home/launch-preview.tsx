@@ -15,7 +15,7 @@ export function LaunchPreview({ launch, now }: { launch: Launch; now: number | n
   const image = useLaunchImage(photoAttempts(launch.imageUrl));
   return (
     <div className="flex flex-col gap-3">
-      <div className="relative h-36 overflow-hidden rounded-lg bg-muted">
+      <div className="relative h-36 overflow-hidden bg-muted">
         {image && <Image {...image} alt="" fill sizes="400px" className="object-cover object-top" />}
       </div>
       <div>

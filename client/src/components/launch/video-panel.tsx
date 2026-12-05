@@ -13,7 +13,7 @@ export function VideoPanel({ view }: { view: DetailView }) {
 
   return (
     <Panel id="video">
-      <div className="aspect-video w-full overflow-hidden rounded-lg bg-muted">
+      <div className="aspect-video w-full overflow-hidden bg-muted">
         <iframe
           key={player.embedId}
           src={`https://www.youtube.com/embed/${player.embedId}${view.live ? "?autoplay=1" : ""}`}
