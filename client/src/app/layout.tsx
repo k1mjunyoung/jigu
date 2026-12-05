@@ -1,4 +1,5 @@
 import { AuthNav } from "@/components/auth-nav";
+import { Logo } from "@/components/logo";
 import { SessionProvider } from "@/components/session-provider";
 import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
 import "./globals.css";
@@ -57,11 +58,11 @@ export default function RootLayout({
         <SessionProvider>
           <div className="max-w-[768px] px-4 min-h-screen mx-auto bg-background">
             <header className="flex items-center justify-between">
-              <h1 className="my-6 text-3xl font-black">
-                <Link href={"/"} className="font-mono">jigu</Link>
-                <Badge variant="secondary" className="ml-2">
-                  BETA
-                </Badge>
+              <h1 className="my-6 flex items-center gap-3">
+                <Link href={"/"}>
+                  <Logo className="h-9 w-auto" />
+                </Link>
+                <Badge variant="secondary">BETA</Badge>
               </h1>
               <AuthNav />
             </header>
