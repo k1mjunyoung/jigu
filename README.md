@@ -40,15 +40,26 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
 
 ## Server
 
-The Spring Boot server lives in `server/` (Java 21). Copy `server/.env.example` to `server/.env` first.
+The Spring Boot server lives in `server/` (Java 21). It runs with one of three Spring profiles.
+
+| Profile | Database | Database settings | LL2 address |
+| --- | --- | --- | --- |
+| `local` (default) | PostgreSQL on this machine | `DB_*_LOCAL` | `LL2DEV_BASE_URL` |
+| `dev` | remote development database | `DB_*_DEV` | `LL2DEV_BASE_URL` |
+| `prod` | production database | `DB_*_PROD` | `LL2_BASE_URL` |
+
+All profiles read their settings from one file, `server/.env`, or from environment variables with the same names, which take precedence. Copy `server/.env.example` to `server/.env` and fill in the values your profile needs. For `local`, create the database once with `createdb jigu`.
 
 ```bash
 cd server
-./gradlew test      # uses an in-memory database
-./gradlew bootRun   # uses the database in server/.env
+./gradlew test                              # uses an in-memory database
+./gradlew bootRun                           # local
+SPRING_PROFILES_ACTIVE=dev ./gradlew bootRun
 ```
 
-Only the server calls LL2. Set `COLLECTOR_ENABLED=true` to collect launches from it (about 8 of the 15 requests allowed per hour).
+In IntelliJ, set "Active profiles" in the run configuration instead.
+
+Only the server calls LL2, and it collects launches in every profile. Set the environment variable `JIGU_COLLECTOR_ENABLED=false` to turn that off. The development API has no practical rate limit but its data lags by a few days. The production API allows 15 requests per hour and the collector uses about 8.
 `GET /api/launches?type=upcoming|previous&size=20` and `GET /api/launches/{id}` serve the stored data.
 
 Users sign up with email and password (`POST /api/auth/signup`, `login`, `logout`, `GET /api/auth/me`). Authenticated requests send `Authorization: Bearer <token>`. The client keeps the token in an `httpOnly` cookie.
