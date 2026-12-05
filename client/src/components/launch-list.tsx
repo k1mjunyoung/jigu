@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { formatClock, formatDay, formatLaunchTime, formatRelative, isDawnInKorea } from "@/lib/format-time";
 import { koAgency, koLocation, koRocket } from "@/lib/korean-names";
+import { thumbnailAttempts } from "@/lib/launch-image";
 import { groupByDay, rowStatusLabel } from "@/lib/launch-view";
 import { useLaunchImage } from "@/lib/use-launch-image";
 import { useNow } from "@/lib/use-now";
@@ -51,7 +52,7 @@ function LaunchRow({
   showAgency: boolean;
   now: number | null;
 }) {
-  const image = useLaunchImage(launch.imageUrl, { originalOnFailure: false });
+  const image = useLaunchImage(thumbnailAttempts(launch));
   const { net, netPrecision, statusId } = launch;
 
   return (
@@ -62,7 +63,7 @@ function LaunchRow({
       >
         <span className="font-mono text-sm tabular-nums">{formatClock(net, netPrecision)}</span>
         <span className="size-12 overflow-hidden bg-muted">
-          {/* 48px 칸을 가로로 긴 원본으로 채우려면 너비가 두 배 넘게 필요하다. */}
+          {/* 원본을 줄여서 받을 때, 48px 칸을 가로로 긴 사진으로 채우려면 너비가 두 배 넘게 필요하다. */}
           {image && <Image {...image} alt="" width={128} height={128} className="size-12 object-cover" />}
         </span>
         <span className="min-w-0">

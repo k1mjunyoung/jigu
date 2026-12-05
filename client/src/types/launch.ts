@@ -18,6 +18,7 @@ export interface Launch {
   missionDescription: string | null;
   missionOrbit: string | null;
   imageUrl: string | null;
+  thumbnailUrl: string | null; // LL2가 만든 256px 사진
   webcastLive: boolean;
   updatedAt: string | null; // 원본 데이터가 갱신된 시각
   syncedAt: string; // 서버가 마지막으로 수집한 시각

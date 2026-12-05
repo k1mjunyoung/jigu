@@ -4,6 +4,7 @@ import Image from "next/image";
 import type { ReactNode } from "react";
 import { formatLaunchTime, isDawnInKorea } from "@/lib/format-time";
 import { koAgency, koLocation, koRocket } from "@/lib/korean-names";
+import { photoAttempts } from "@/lib/launch-image";
 import { launchStatus } from "@/lib/launch-status";
 import { countdownText, isScheduled } from "@/lib/launch-view";
 import { useLaunchImage } from "@/lib/use-launch-image";
@@ -28,7 +29,7 @@ export function LaunchHero({
   action?: ReactNode;
   showConfirmed?: boolean;
 }) {
-  const image = useLaunchImage(launch.imageUrl, { originalOnFailure: true });
+  const image = useLaunchImage(photoAttempts(launch.imageUrl));
   const { net, netPrecision, statusId, statusName } = launch;
   const scheduled = isScheduled(launch);
 
