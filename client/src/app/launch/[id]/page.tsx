@@ -1,4 +1,5 @@
 import { LaunchDetailView } from "@/components/launch/launch-detail-view";
+import { siteConfig } from "@/config/site";
 import { getLaunch, getPreviousLaunches, getUpcomingLaunches } from "@/lib/api";
 import { koAgency, koRocket } from "@/lib/korean-names";
 import type { Metadata } from "next";
@@ -20,11 +21,12 @@ export async function generateMetadata({
   const description =
     launch.missionDescription?.slice(0, 160) ??
     `${koRocket(launch.rocketName)} 발사 — ${koAgency(launch.providerName)}`;
-  const images = launch.imageUrl ? [launch.imageUrl] : [];
+  const images = launch.imageUrl ? [launch.imageUrl] : [siteConfig.shareImage];
 
   return {
     title: launch.name,
     description,
+    alternates: { canonical: `/launch/${launch.id}` },
     openGraph: { title: launch.name, description, images },
     twitter: {
       card: "summary_large_image",

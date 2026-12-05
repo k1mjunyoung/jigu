@@ -12,7 +12,10 @@ const jetbrainsMono = JetBrains_Mono({
   variable: "--font-mono",
 });
 
+const gaId = process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS_ID;
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteConfig.url),
   title: {
     default: siteConfig.title,
     template: `%s | ${siteConfig.name}`,
@@ -24,15 +27,16 @@ export const metadata: Metadata = {
   openGraph: {
     title: siteConfig.title,
     description: siteConfig.description,
-    url: siteConfig.url,
     siteName: siteConfig.name,
     locale: "ko_KR",
     type: "website",
+    images: [siteConfig.shareImage],
   },
   twitter: {
     card: "summary_large_image",
     title: siteConfig.title,
     description: siteConfig.description,
+    images: [siteConfig.shareImage],
   },
   robots: {
     index: true,
@@ -55,7 +59,7 @@ export default function RootLayout({
           {children}
         </SessionProvider>
       </body>
-      <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS_ID!} />
+      {gaId && <GoogleAnalytics gaId={gaId} />}
     </html>
   );
 }
