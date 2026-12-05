@@ -1,5 +1,8 @@
+import { Suspense } from "react";
 import { LaunchList } from "@/components/launch-list";
 import { NextLaunch } from "@/components/next-launch";
+import Searchbar from "@/components/searchbar";
+import { SiteShell } from "@/components/site-shell";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 // import { siteConfig } from "@/config/site";
 import { getPreviousLaunches, getUpcomingLaunches } from "@/lib/api";
@@ -15,6 +18,10 @@ export default async function Home() {
   ]);
 
   return (
+    <SiteShell>
+    <Suspense fallback={null}>
+      <Searchbar />
+    </Suspense>
     <div className="mt-4 flex flex-col gap-6">
       <NextLaunch launches={upcomingLaunches} />
       <Tabs defaultValue="upcoming">
@@ -41,5 +48,6 @@ export default async function Home() {
         </TabsContent>
       </Tabs>
     </div>
+    </SiteShell>
   );
 }
