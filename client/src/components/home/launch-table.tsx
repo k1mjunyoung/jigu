@@ -24,7 +24,7 @@ const SITE = "hidden @[45.5rem]:table-cell";
 // 긴 이름은 자르지 않고 두 줄로 접는다.
 const TWO_LINES = "line-clamp-2 whitespace-normal break-keep";
 
-export function LaunchTable({ launches, now, emptyText, favorites, onFavorite, selectedId, onSelect }: {
+export function LaunchTable({ launches, now, emptyText, favorites, onFavorite, selectedId, onSelect, timeLabel = "남은 시간" }: {
   launches: Launch[];
   now: number | null;
   emptyText: string;
@@ -32,6 +32,7 @@ export function LaunchTable({ launches, now, emptyText, favorites, onFavorite, s
   onFavorite: (id: string) => void;
   selectedId?: string;
   onSelect: (id: string) => void;
+  timeLabel?: string; // 지금부터의 차이를 보여주는 칸의 이름
 }) {
   if (launches.length === 0) return <p className="py-16 text-center text-sm text-muted-foreground">{emptyText}</p>;
   return (
@@ -46,7 +47,7 @@ export function LaunchTable({ launches, now, emptyText, favorites, onFavorite, s
             <TableHead className={COMPANY}>기업</TableHead>
             <TableHead className={COUNTRY}>국가</TableHead>
             <TableHead className={TIME}>발사 시각 (KST)</TableHead>
-            <TableHead className="text-right">남은 시간</TableHead>
+            <TableHead className="text-right">{timeLabel}</TableHead>
             <TableHead className={STATUS}>상태</TableHead>
             <TableHead className={SITE}>발사장</TableHead>
           </TableRow>

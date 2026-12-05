@@ -101,7 +101,7 @@ export function HomeView({ upcoming, previous }: { upcoming: Launch[]; previous:
                   <LaunchTable {...table} launches={tables.upcoming} emptyText="조건에 맞는 발사가 없습니다. 필터를 풀어 보세요." />
                 </TabsContent>
                 <TabsContent value="previous" forceMount className={PANEL}>
-                  <LaunchTable {...table} launches={tables.previous} emptyText="조건에 맞는 발사가 없습니다. 필터를 풀어 보세요." />
+                  <LaunchTable {...table} timeLabel="지난 시간" launches={tables.previous} emptyText="조건에 맞는 발사가 없습니다. 필터를 풀어 보세요." />
                 </TabsContent>
                 <TabsContent value="agency" className="max-w-xl">
                   <AgencyList agencies={companies} />
