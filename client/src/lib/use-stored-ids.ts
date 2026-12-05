@@ -15,7 +15,11 @@ export function readIds(key: string): string[] {
 // 다른 탭도 같은 저장소를 쓴다. 화면이 기억하는 목록이 아니라 저장소의 지금 값에 변경을 더한다.
 export function updateIds(key: string, change: (prev: string[]) => string[], limit = Infinity): string[] {
   const next = change(readIds(key)).slice(0, limit);
-  localStorage.setItem(key, JSON.stringify(next));
+  try {
+    localStorage.setItem(key, JSON.stringify(next));
+  } catch {
+    // 저장 공간이 가득 찼거나 저장을 막은 브라우저. 기록이 안 남아도 화면은 떠야 한다.
+  }
   return next;
 }
 

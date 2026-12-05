@@ -24,3 +24,8 @@ test("깨진 값은 빈 목록으로 보고, 한도를 넘으면 오래된 것�
   for (const id of ["a", "b", "c"]) updateIds("recent", add(id), 2);
   assert.deepEqual(readIds("recent"), ["c", "b"]);
 });
+
+test("저장이 거부돼도 던지지 않는다", (t) => {
+  t.mock.method(localStorage, "setItem", () => { throw new Error("blocked"); });
+  assert.deepEqual(updateIds("recent", add("a")), ["a"]);
+});
