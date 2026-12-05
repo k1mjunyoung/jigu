@@ -44,7 +44,7 @@ export function LaunchHero({ launch, live, now, actions }: {
           {live && <LiveBadge />}
         </p>
         <p className="text-sm">{koLocation(launch.locationId, launch.locationName)}</p>
-        <div className="mt-3 flex flex-wrap gap-2">{actions(image !== null)}</div>
+        <div className="mt-3 flex flex-wrap gap-2 empty:hidden">{actions(image !== null)}</div>
       </div>
     </Card>
   );

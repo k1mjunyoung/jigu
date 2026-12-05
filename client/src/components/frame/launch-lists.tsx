@@ -27,7 +27,8 @@ export function MiniLaunches({ launches, now, emptyText, favorites, onFavorite }
             </span>
             <span className="text-right text-xs tabular-nums">{remaining(launch, now)}</span>
           </Link>
-          <HeartButton on={favorites.includes(launch.id)} onToggle={() => onFavorite(launch.id)} />
+          {/* 관심 숨김
+          <HeartButton on={favorites.includes(launch.id)} onToggle={() => onFavorite(launch.id)} /> */}
         </li>
       ))}
     </ul>

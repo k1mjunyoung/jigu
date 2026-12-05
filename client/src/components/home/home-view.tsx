@@ -88,8 +88,8 @@ export function HomeView({ upcoming, previous }: { upcoming: Launch[]; previous:
             <TabsTrigger value="upcoming" className={TRIGGER}>예정 발사</TabsTrigger>
             <TabsTrigger value="previous" className={TRIGGER}>지난 발사</TabsTrigger>
             <TabsTrigger value="agency" className={TRIGGER}>로켓 기업</TabsTrigger>
-            {/* 넓은 화면에는 오른쪽에 관심 패널이 있다. */}
-            <TabsTrigger value="favorite" className={cn(TRIGGER, "lg:hidden")}>관심</TabsTrigger>
+            {/* 관심 숨김. 넓은 화면에는 오른쪽에 관심 패널이 있다.
+            <TabsTrigger value="favorite" className={cn(TRIGGER, "lg:hidden")}>관심</TabsTrigger> */}
           </TabsList>
           <div className="mt-2 text-sm">
             {rows && <FilterBar filter={filter} onChange={setFilter} showPeriod={tab === "upcoming"} />}
@@ -104,9 +104,10 @@ export function HomeView({ upcoming, previous }: { upcoming: Launch[]; previous:
                 <TabsContent value="agency" className="max-w-xl">
                   <AgencyList agencies={companies} />
                 </TabsContent>
+                {/* 관심 숨김
                 <TabsContent value="favorite" className="max-w-xl">
                   <MiniLaunches {...favoriteList} launches={byIds(favorites.ids)} emptyText="하트를 누르면 여기에 모입니다. 이 브라우저에만 저장됩니다." />
-                </TabsContent>
+                </TabsContent> */}
               </div>
               {current && (
                 <aside className="sticky top-20 hidden w-80 shrink-0 self-start border-l pl-4 xl:block">

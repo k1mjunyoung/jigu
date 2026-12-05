@@ -49,7 +49,7 @@ export function LaunchDetailView({ launch, upcoming, previous }: { launch: Launc
             <>
               <WatchButton view={view} />
               {isScheduled(launch) && <CalendarButton launchId={launch.id} />}
-              <FavoriteButton {...favorite} />
+              {/* 관심 숨김: <FavoriteButton {...favorite} /> */}
             </>
           } />
         )}
@@ -59,7 +59,7 @@ export function LaunchDetailView({ launch, upcoming, previous }: { launch: Launc
               <LaunchHero launch={launch} live={view.live} now={now} actions={(onImage) => (
                 <>
                   <WatchButton view={view} />
-                  <FavoriteButton {...favorite} labeled />
+                  {/* 관심 숨김: <FavoriteButton {...favorite} labeled /> */}
                   {isScheduled(launch) && (
                     <CalendarButton launchId={launch.id} labeled className={cn(onImage && "border-white/60 bg-transparent text-white dark:border-white/60 dark:bg-transparent")} />
                   )}

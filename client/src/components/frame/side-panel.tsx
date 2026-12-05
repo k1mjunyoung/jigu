@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { BroadcastIcon, BuildingsIcon, ClockCounterClockwiseIcon, HeartIcon } from "@phosphor-icons/react";
+import { BroadcastIcon, BuildingsIcon, ClockCounterClockwiseIcon, HeartIcon, RocketLaunchIcon } from "@phosphor-icons/react";
 import { Button } from "@/components/ui/button";
 import type { Agency } from "@/lib/home-view";
 import { hasCalendarDate } from "@/lib/format-time";
@@ -9,7 +9,9 @@ import type { Launch } from "@/types/launch";
 import { AgencyList, MiniLaunches } from "./launch-lists";
 
 const PANELS = [
-  { key: "favorite", label: "관심", Icon: HeartIcon },
+  // 관심 숨김: 계정과 연동할 때 favorite 줄을 되살리고 soon 줄을 지운다.
+  // { key: "favorite", label: "관심", Icon: HeartIcon },
+  { key: "soon", label: "곧 발사", Icon: RocketLaunchIcon },
   { key: "recent", label: "최근 본", Icon: ClockCounterClockwiseIcon },
   { key: "live", label: "중계", Icon: BroadcastIcon },
   { key: "agency", label: "기업", Icon: BuildingsIcon },
@@ -28,17 +30,20 @@ export function SidePanel({ upcoming, favorite, recent, live, agencies, now, fav
   favorites: string[];
   onFavorite: (id: string) => void;
 }) {
-  const [open, setOpen] = useState<PanelKey>("favorite");
+  const [open, setOpen] = useState<PanelKey>("soon");
   const list = { now, favorites, onFavorite };
-  const soon = upcoming.filter((l) => hasCalendarDate(l.netPrecision) && !favorites.includes(l.id)).slice(0, 7);
+  // 관심 숨김: 되살리면 조건에 && !favorites.includes(l.id)를 더하고, 처음 여는 칸도 "favorite"로 돌린다.
+  const soon = upcoming.filter((l) => hasCalendarDate(l.netPrecision)).slice(0, 7);
   const content: Record<PanelKey, React.ReactNode> = {
-    favorite: (
-      <>
-        <MiniLaunches {...list} launches={favorite} emptyText="하트를 누르면 여기에 모입니다. 이 브라우저에만 저장됩니다." />
-        <h3 className="mt-6 text-sm font-semibold">곧 발사</h3>
-        <MiniLaunches {...list} launches={soon} emptyText="예정된 발사가 없습니다." />
-      </>
-    ),
+    // 관심 숨김
+    // favorite: (
+    //   <>
+    //     <MiniLaunches {...list} launches={favorite} emptyText="하트를 누르면 여기에 모입니다. 이 브라우저에만 저장됩니다." />
+    //     <h3 className="mt-6 text-sm font-semibold">곧 발사</h3>
+    //     <MiniLaunches {...list} launches={soon} emptyText="예정된 발사가 없습니다." />
+    //   </>
+    // ),
+    soon: <MiniLaunches {...list} launches={soon} emptyText="예정된 발사가 없습니다." />,
     recent: <MiniLaunches {...list} launches={recent} emptyText="발사를 열어 보면 여기에 남습니다." />,
     live: <MiniLaunches {...list} launches={live} emptyText="지금 중계 중인 발사가 없습니다." />,
     agency: <AgencyList agencies={agencies} />,

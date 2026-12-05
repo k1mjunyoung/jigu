@@ -109,8 +109,9 @@ export default function PrivacyPolicyPage() {
       </Section>
 
       <Section title="브라우저에만 남는 정보">
+        {/* 관심 숨김: 계정과 연동할 때 관심 발사의 저장 위치를 다시 적는다. */}
         <InfoText>
-          관심 발사와 최근 본 발사는 브라우저 저장소에만 남고 서버로 보내지 않습니다. 브라우저의 사이트 데이터를
+          최근 본 발사는 브라우저 저장소에만 남고 서버로 보내지 않습니다. 브라우저의 사이트 데이터를
           지우면 함께 지워집니다.
         </InfoText>
       </Section>

@@ -39,7 +39,8 @@ export function LaunchTable({ launches, now, emptyText, favorites, onFavorite, s
       <Table>
         <TableHeader>
           <TableRow>
-            <TableHead className="w-8 px-0 @[30rem]:w-10 @[30rem]:px-1"><span className="sr-only">관심</span></TableHead>
+            {/* 관심 숨김
+            <TableHead className="w-8 px-0 @[30rem]:w-10 @[30rem]:px-1"><span className="sr-only">관심</span></TableHead> */}
             <TableHead className={RANK}>순서</TableHead>
             <TableHead>발사</TableHead>
             <TableHead className={COMPANY}>기업</TableHead>
@@ -56,9 +57,10 @@ export function LaunchTable({ launches, now, emptyText, favorites, onFavorite, s
             return (
               <TableRow key={launch.id} data-state={selectedId === launch.id ? "selected" : undefined}
                 onClick={() => onSelect(launch.id)} className="h-16 cursor-pointer">
+                {/* 관심 숨김
                 <TableCell className="px-0 @[30rem]:px-1">
                   <HeartButton on={favorites.includes(launch.id)} onToggle={() => onFavorite(launch.id)} />
-                </TableCell>
+                </TableCell> */}
                 <TableCell className={cn(RANK, "text-sm tabular-nums text-muted-foreground")}>{i + 1}</TableCell>
                 <TableCell className="w-full max-w-0 @[30rem]:min-w-44 @[45.5rem]:min-w-52">
                   <Link href={`/launch/${launch.id}`} className="flex items-center gap-3">
