@@ -1,4 +1,29 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# jigu
+
+로켓 발사 일정을 한국 시간과 한국어로 보여 주는 서비스입니다. https://www.jigu.dev
+
+![PC 화면](docs/home-pc.png)
+
+<img src="docs/home-mobile.png" alt="모바일 화면" width="390">
+
+## 구조
+
+```
+수집: LL2 API → 수집 스케줄러 → PostgreSQL
+조회: 방문자 → Next.js → Spring Boot API → PostgreSQL
+```
+
+- `client/`: Next.js 15, React 19, TypeScript, Tailwind CSS
+- `server/`: Java 21, Spring Boot, Spring Data JPA, Spring Security, PostgreSQL
+
+외부 API는 IP당 시간당 15회로 제한됩니다. 서버가 정해진 주기로 수집해 DB에 저장하므로, 방문자가 늘어도 호출은 늘지 않습니다.
+
+## 테스트
+
+```bash
+cd server && ./gradlew test   # 14개
+cd client && npm test         # 43개
+```
 
 ## Getting Started
 
@@ -18,19 +43,6 @@ bun dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `client/src/app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 
 ## Deploy on Vercel
 
